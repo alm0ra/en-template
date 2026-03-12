@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { Loader2, ShoppingCart, Package, LogOut } from 'lucide-react';
+import { Loader2, ShoppingCart, Package, LogOut, ChevronRight, User, CreditCard, BookOpen, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AuthGuard } from '@/components/auth/AuthGuard';
 import { SubscriptionList } from '@/components/shop/subscriptions/SubscriptionList';
@@ -15,6 +15,7 @@ import { FulfillmentStatusDisplay } from '@/components/shop/fulfillment/Fulfillm
 import { DownloadButton } from '@/components/shop/fulfillment/DownloadButton';
 import { LicenseKeyDisplay } from '@/components/shop/fulfillment/LicenseKeyDisplay';
 import { PriceTag } from '@/components/shop/PriceTag';
+import { UserMenu } from '@/components/auth/UserMenu';
 import { useAuth } from '@/hooks/use-auth';
 import { useMyOrders } from '@/hooks/use-my-orders';
 import { useSubscriptions } from '@/hooks/use-subscriptions';
@@ -23,62 +24,81 @@ import { useMyEntitlements } from '@/hooks/use-entitlements';
 import type { Order } from '@/lib/shop/types';
 import type { DigitalFulfillmentWithToken } from '@/lib/shop/service';
 
-const STATUS_MAP: Record<string, { label: string; color: string }> = {
-  pending: { label: 'Pending', color: 'bg-yellow-100 text-yellow-800' },
-  paid: { label: 'Paid', color: 'bg-green-100 text-green-800' },
-  processing: { label: 'Processing', color: 'bg-blue-100 text-blue-800' },
-  shipped: { label: 'Shipped', color: 'bg-purple-100 text-purple-800' },
-  delivered: { label: 'Delivered', color: 'bg-green-100 text-green-800' },
-  partially_fulfilled: { label: 'Partially Fulfilled', color: 'bg-blue-100 text-blue-800' },
-  fulfilled: { label: 'Fulfilled', color: 'bg-green-100 text-green-800' },
-  completed: { label: 'Completed', color: 'bg-green-100 text-green-800' },
-  cancelled: { label: 'Cancelled', color: 'bg-red-100 text-red-800' },
-  refunded: { label: 'Refunded', color: 'bg-gray-100 text-gray-800' },
-  expired: { label: 'Expired', color: 'bg-orange-100 text-orange-800' },
+const STATUS_MAP: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
+  pending: { label: 'Pending', variant: 'outline' },
+  paid: { label: 'Paid', variant: 'default' },
+  processing: { label: 'Processing', variant: 'secondary' },
+  shipped: { label: 'Shipped', variant: 'secondary' },
+  delivered: { label: 'Delivered', variant: 'default' },
+  partially_fulfilled: { label: 'Partially Fulfilled', variant: 'secondary' },
+  fulfilled: { label: 'Fulfilled', variant: 'default' },
+  completed: { label: 'Completed', variant: 'default' },
+  cancelled: { label: 'Cancelled', variant: 'destructive' },
+  refunded: { label: 'Refunded', variant: 'outline' },
+  expired: { label: 'Expired', variant: 'destructive' },
 };
 
 function OrderCard({ order }: { order: Order }) {
   const status = STATUS_MAP[order.status] || STATUS_MAP.pending;
   const [expanded, setExpanded] = useState(false);
+  const firstImage = order.items[0]?.product_snapshot?.image;
 
   return (
-    <Card>
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm font-medium">{order.order_number}</p>
+    <Card className="overflow-hidden hover:shadow-sm transition-shadow">
+      <CardContent className="p-0">
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="w-full text-left p-4 flex items-center gap-4"
+        >
+          {/* Thumbnail */}
+          {firstImage ? (
+            <img src={firstImage} alt="" className="h-14 w-14 rounded-lg object-cover shrink-0" />
+          ) : (
+            <div className="h-14 w-14 rounded-lg bg-muted flex items-center justify-center shrink-0">
+              <Package className="h-5 w-5 text-muted-foreground/40" />
+            </div>
+          )}
+
+          {/* Info */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-0.5">
+              <span className="text-sm font-medium truncate">{order.order_number}</span>
+              <Badge variant={status.variant} className="text-[10px] px-1.5 py-0 h-5 shrink-0">
+                {status.label}
+              </Badge>
+            </div>
             <p className="text-xs text-muted-foreground">
-              {new Date(order.created_at).toLocaleDateString('en-US')}
+              {new Date(order.created_at!).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              {' · '}
+              {order.items.length} item{order.items.length !== 1 ? 's' : ''}
             </p>
           </div>
+
+          {/* Price & Arrow */}
           <div className="flex items-center gap-2 shrink-0">
-            <PriceTag price={order.total_amount} currency={order.currency} className="text-sm" />
-            <Badge className={cn('text-[11px]', status.color)}>{status.label}</Badge>
+            <PriceTag price={order.total_amount} currency={order.currency} className="text-sm font-semibold" />
+            <ChevronRight className={cn('h-4 w-4 text-muted-foreground transition-transform', expanded && 'rotate-90')} />
           </div>
-        </div>
+        </button>
 
-        {order.items.length > 0 && (
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="text-xs text-muted-foreground hover:text-foreground mt-2"
-          >
-            {expanded ? 'Hide details' : `${order.items.length} item(s) — View details`}
-          </button>
-        )}
-
+        {/* Expanded details */}
         {expanded && (
-          <div className="mt-3 space-y-2">
-            <Separator />
-            {order.items.map((item, i) => (
-              <div key={i} className="flex justify-between text-sm">
-                <span className="text-muted-foreground">{item.name} x {item.quantity}</span>
-                <PriceTag price={item.total} currency={order.currency} className="text-sm" />
-              </div>
-            ))}
+          <div className="px-4 pb-4 pt-0">
+            <Separator className="mb-3" />
+            <div className="space-y-2">
+              {order.items.map((item, i) => (
+                <div key={i} className="flex justify-between items-center text-sm">
+                  <span className="text-muted-foreground truncate mr-2">
+                    {item.name}
+                    {item.quantity > 1 && <span className="text-xs ml-1">x{item.quantity}</span>}
+                  </span>
+                  <PriceTag price={item.total} currency={order.currency} className="text-sm shrink-0" />
+                </div>
+              ))}
+            </div>
             {order.fulfillments && order.fulfillments.length > 0 && (
-              <div className="space-y-2 pt-2">
-                <Separator />
-                <p className="text-xs font-medium">Fulfillment Status</p>
+              <div className="space-y-2 pt-3 mt-3 border-t">
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Fulfillment</p>
                 {order.fulfillments.map((f) => (
                   <FulfillmentStatusDisplay key={f.id} fulfillment={f} />
                 ))}
@@ -96,7 +116,13 @@ function DigitalFulfillmentsList({ fulfillments, download }: {
   download: (fulfillmentId: string, fileId: string, accessToken?: string) => Promise<{ download_url: string }>;
 }) {
   if (fulfillments.length === 0) {
-    return <p className="text-center py-8 text-sm text-muted-foreground">No downloads or licenses available</p>;
+    return (
+      <EmptyTab
+        icon={Download}
+        title="No downloads yet"
+        description="Your digital purchases and license keys will appear here."
+      />
+    );
   }
 
   return (
@@ -125,6 +151,32 @@ function DigitalFulfillmentsList({ fulfillments, download }: {
   );
 }
 
+function EmptyTab({ icon: Icon, title, description, action }: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center py-16 text-center">
+      <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center mb-4">
+        <Icon className="h-5 w-5 text-muted-foreground" />
+      </div>
+      <p className="text-sm font-medium mb-1">{title}</p>
+      <p className="text-xs text-muted-foreground max-w-xs">{description}</p>
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+function LoadingSpinner() {
+  return (
+    <div className="flex justify-center py-16">
+      <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+    </div>
+  );
+}
+
 function DashboardContent() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -133,69 +185,105 @@ function DashboardContent() {
   const { courses, isLoading: coursesLoading } = useMyCourses();
   const { fulfillments: digitalFulfillments, isLoading: entLoading, download } = useMyEntitlements();
 
-  const tabTriggerClass = 'text-xs sm:text-sm px-3 sm:px-4';
+  // Stats
+  const activeOrders = orders?.filter(o => !['cancelled', 'refunded', 'expired'].includes(o.status)).length || 0;
+  const activeSubs = subscriptions?.filter(s => s.status === 'active').length || 0;
+  const courseProgress = courses.length > 0
+    ? Math.round(courses.reduce((acc, c) => acc + c.progress_percent, 0) / courses.length)
+    : 0;
 
   return (
     <div className="min-h-screen bg-background" dir="ltr">
       <title>Dashboard</title>
 
-      {/* Header */}
+      {/* Header - matches shop style */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
-              <button onClick={() => navigate('/shop')} className="text-lg font-bold">
-                Shop
+              <button onClick={() => navigate('/')} className="text-lg font-bold">
+                Dashboard
               </button>
-              <span className="text-muted-foreground/30">|</span>
-              <span className="text-sm text-muted-foreground">Dashboard</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <Button variant="ghost" size="icon" onClick={() => navigate('/shop')}>
                 <ShoppingCart className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="sm" className="gap-2 text-xs" onClick={logout}>
-                <LogOut className="h-4 w-4" />
-                <span className="hidden sm:inline">Sign Out</span>
-              </Button>
+              <UserMenu />
             </div>
           </div>
         </div>
       </header>
 
       <main className="container mx-auto px-4 py-6 max-w-3xl">
-        {/* User info */}
+        {/* User card */}
         {user && (
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-              <Package className="h-5 w-5 text-muted-foreground" />
+          <div className="flex items-center justify-between mb-6 p-4 rounded-xl border bg-card">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <User className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-medium">{user.email || user.phone || 'User'}</p>
+                <p className="text-xs text-muted-foreground">{user.phone || 'Member'}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-medium">{user.phone || user.email || 'User'}</p>
-              <p className="text-xs text-muted-foreground">Account</p>
-            </div>
+            <Button variant="ghost" size="sm" className="gap-1.5 text-xs text-muted-foreground" onClick={logout}>
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </Button>
           </div>
         )}
 
+        {/* Quick stats */}
+        <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="rounded-xl border bg-card p-3 text-center">
+            <p className="text-2xl font-bold">{activeOrders}</p>
+            <p className="text-[11px] text-muted-foreground">Orders</p>
+          </div>
+          <div className="rounded-xl border bg-card p-3 text-center">
+            <p className="text-2xl font-bold">{activeSubs}</p>
+            <p className="text-[11px] text-muted-foreground">Subscriptions</p>
+          </div>
+          <div className="rounded-xl border bg-card p-3 text-center">
+            <p className="text-2xl font-bold">{courseProgress}%</p>
+            <p className="text-[11px] text-muted-foreground">Course Progress</p>
+          </div>
+        </div>
+
         <Tabs defaultValue="orders" dir="ltr">
-          <TabsList className="w-full justify-start">
-            <TabsTrigger value="orders" className={tabTriggerClass}>Orders</TabsTrigger>
-            <TabsTrigger value="subscriptions" className={tabTriggerClass}>Subscriptions</TabsTrigger>
-            <TabsTrigger value="courses" className={tabTriggerClass}>Courses</TabsTrigger>
-            <TabsTrigger value="downloads" className={tabTriggerClass}>Downloads</TabsTrigger>
+          <TabsList className="w-full grid grid-cols-4 h-10">
+            <TabsTrigger value="orders" className="text-xs gap-1.5">
+              <CreditCard className="h-3.5 w-3.5 hidden sm:block" />
+              Orders
+            </TabsTrigger>
+            <TabsTrigger value="subscriptions" className="text-xs gap-1.5">
+              <Package className="h-3.5 w-3.5 hidden sm:block" />
+              Subs
+            </TabsTrigger>
+            <TabsTrigger value="courses" className="text-xs gap-1.5">
+              <BookOpen className="h-3.5 w-3.5 hidden sm:block" />
+              Courses
+            </TabsTrigger>
+            <TabsTrigger value="downloads" className="text-xs gap-1.5">
+              <Download className="h-3.5 w-3.5 hidden sm:block" />
+              Files
+            </TabsTrigger>
           </TabsList>
 
           {/* Orders Tab */}
           <TabsContent value="orders" className="mt-4">
-            {ordersLoading ? (
-              <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
-            ) : !orders?.length ? (
-              <div className="text-center py-12 space-y-3">
-                <p className="text-sm text-muted-foreground">No orders yet</p>
-                <Button variant="outline" size="sm" asChild>
-                  <Link to="/shop">Browse Products</Link>
-                </Button>
-              </div>
+            {ordersLoading ? <LoadingSpinner /> : !orders?.length ? (
+              <EmptyTab
+                icon={CreditCard}
+                title="No orders yet"
+                description="When you make a purchase, your orders will appear here."
+                action={
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to="/shop">Browse Products</Link>
+                  </Button>
+                }
+              />
             ) : (
               <div className="space-y-3">
                 {orders.map((order) => <OrderCard key={order.id} order={order} />)}
@@ -215,10 +303,12 @@ function DashboardContent() {
 
           {/* Courses Tab */}
           <TabsContent value="courses" className="mt-4">
-            {coursesLoading ? (
-              <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
-            ) : !courses.length ? (
-              <p className="text-center py-12 text-sm text-muted-foreground">You haven't enrolled in any courses</p>
+            {coursesLoading ? <LoadingSpinner /> : !courses.length ? (
+              <EmptyTab
+                icon={BookOpen}
+                title="No courses enrolled"
+                description="Enroll in a course to start learning and track your progress."
+              />
             ) : (
               <div className="space-y-3">
                 {courses.map((c) => <CourseCard key={c.id} enrollment={c} />)}
@@ -228,9 +318,7 @@ function DashboardContent() {
 
           {/* Downloads/Licenses Tab */}
           <TabsContent value="downloads" className="mt-4">
-            {entLoading ? (
-              <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
-            ) : (
+            {entLoading ? <LoadingSpinner /> : (
               <DigitalFulfillmentsList fulfillments={digitalFulfillments} download={download} />
             )}
           </TabsContent>

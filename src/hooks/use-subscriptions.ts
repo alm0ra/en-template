@@ -2,11 +2,23 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getMySubscriptions, cancelSubscription, renewSubscription } from '@/lib/shop/service';
 import type { Subscription } from '@/lib/shop/types';
+import { isDemoMode, DEMO_SUBSCRIPTIONS } from '@/lib/demo-data';
 
 export function useSubscriptions() {
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  if (isDemoMode()) {
+    return {
+      subscriptions: DEMO_SUBSCRIPTIONS,
+      isLoading: false,
+      error: null,
+      cancel: async () => {},
+      renew: async () => {},
+      refresh: () => {},
+    };
+  }
 
   const fetch = useCallback(async () => {
     setIsLoading(true);

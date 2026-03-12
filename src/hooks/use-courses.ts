@@ -2,11 +2,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getMyCourses, getCourseContent, updateCourseProgress } from '@/lib/shop/service';
 import type { CourseEnrollment, CourseModule, CourseProgress } from '@/lib/shop/types';
+import { isDemoMode, DEMO_COURSE_ENROLLMENTS, DEMO_COURSE_MODULES, DEMO_COURSE_PROGRESS } from '@/lib/demo-data';
 
 export function useMyCourses() {
   const [courses, setCourses] = useState<CourseEnrollment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  if (isDemoMode()) {
+    return { courses: DEMO_COURSE_ENROLLMENTS, isLoading: false, error: null, refresh: () => {} };
+  }
 
   const fetch = useCallback(async () => {
     setIsLoading(true);
@@ -31,6 +36,18 @@ export function useCourseContent(courseId: string | undefined) {
   const [progress, setProgress] = useState<CourseProgress[]>([]);
   const [isLoading, setIsLoading] = useState(!!courseId);
   const [error, setError] = useState<string | null>(null);
+
+  if (isDemoMode()) {
+    return {
+      modules: DEMO_COURSE_MODULES,
+      progress: DEMO_COURSE_PROGRESS,
+      isLoading: false,
+      error: null,
+      completeLesson: async () => {},
+      reportProgress: async () => {},
+      refresh: () => {},
+    };
+  }
 
   const fetch = useCallback(async () => {
     if (!courseId) return;

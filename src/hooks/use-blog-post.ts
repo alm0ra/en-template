@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { getPost } from '@/lib/blog/service';
 import type { BlogPost, BlogComment } from '@/lib/blog/types';
+import { isDemoMode, DEMO_BLOG_POSTS, DEMO_BLOG_COMMENTS } from '@/lib/demo-data';
 
 export function useBlogPost(slug: string | undefined) {
   const [result, setResult] = useState<{
@@ -15,6 +16,12 @@ export function useBlogPost(slug: string | undefined) {
     comments: [],
     error: null,
   });
+
+  if (isDemoMode()) {
+    const post = DEMO_BLOG_POSTS.find(p => p.slug === slug) || null;
+    const comments = post ? DEMO_BLOG_COMMENTS.filter(c => c.post_id === post.id) : [];
+    return { post, comments, isLoading: false, error: post ? null : 'Post not found' };
+  }
 
   useEffect(() => {
     if (!slug) return;

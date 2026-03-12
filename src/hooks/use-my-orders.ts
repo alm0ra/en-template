@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { getMyOrders, linkOrderToAccount, isAuthenticated } from '@/lib/shop/service';
 import type { Order, Pagination } from '@/lib/shop/types';
+import { isDemoMode, DEMO_ORDERS } from '@/lib/demo-data';
 
 interface UseMyOrdersOptions {
   autoFetch?: boolean;
@@ -23,6 +24,21 @@ export function useMyOrders(options?: UseMyOrdersOptions) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(isAuthenticated());
+
+  if (isDemoMode()) {
+    return {
+      orders: DEMO_ORDERS,
+      pagination: { page: 1, total: DEMO_ORDERS.length, totalPages: 1, hasMore: false },
+      isLoading: false,
+      error: null,
+      isLoggedIn: true,
+      hasMore: false,
+      fetchOrders: async () => {},
+      loadMore: () => {},
+      refresh: () => {},
+      linkOrder: async () => {},
+    };
+  }
 
   const fetchOrders = useCallback(async (page = 1) => {
     if (!isAuthenticated()) {

@@ -1,8 +1,9 @@
-// BlogHeader - shared sticky header for blog pages
-import { Link } from 'react-router-dom';
+// BlogHeader - shared sticky header for blog pages (matches shop header style)
+import { Link, useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, X, BookOpen, Store } from 'lucide-react';
+import { Search, X, ShoppingCart } from 'lucide-react';
+import { UserMenu } from '@/components/auth/UserMenu';
 import { cn } from '@/lib/utils';
 
 interface BlogHeaderProps {
@@ -13,34 +14,34 @@ interface BlogHeaderProps {
 }
 
 export function BlogHeader({ showSearch = false, onSearch, searchValue = '', className }: BlogHeaderProps) {
+  const navigate = useNavigate();
+
   return (
-    <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur border-b', className)}>
-      <div className="mx-auto max-w-7xl px-4 py-2 sm:py-3">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card/60 px-3 py-2">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link to="/" className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-bold text-base hover:bg-muted transition-colors">
-              <Store className="h-4 w-4" />
-              <span>Store</span>
-            </Link>
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-            >
-              <BookOpen className="h-4 w-4" />
+    <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b', className)}>
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-14 gap-4">
+          {/* Left: nav */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button onClick={() => navigate('/')} className="text-lg font-bold">
               Blog
+            </button>
+            <Link
+              to="/shop"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors hidden sm:inline"
+            >
+              Shop
             </Link>
           </div>
 
-          {!showSearch && <div className="text-xs text-muted-foreground px-1">Articles & Tutorials</div>}
-
+          {/* Center: search */}
           {showSearch && onSearch && (
-            <div className="w-full sm:w-[340px] md:w-[420px] relative">
+            <div className="flex-1 max-w-md relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
                 value={searchValue}
                 onChange={(e) => onSearch(e.target.value)}
                 placeholder="Search articles..."
-                className="pl-9 h-10 text-sm bg-background"
+                className="pl-9 h-9 text-sm"
               />
               {searchValue && (
                 <Button
@@ -54,6 +55,14 @@ export function BlogHeader({ showSearch = false, onSearch, searchValue = '', cla
               )}
             </div>
           )}
+
+          {/* Right: actions */}
+          <div className="flex items-center gap-1 shrink-0">
+            <Button variant="ghost" size="icon" onClick={() => navigate('/shop')}>
+              <ShoppingCart className="h-5 w-5" />
+            </Button>
+            <UserMenu />
+          </div>
         </div>
       </div>
     </header>

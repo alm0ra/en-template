@@ -9,6 +9,7 @@ import type {
   PaginatedResponse,
   Pagination,
 } from './types';
+import { isDemoMode, DEMO_BLOG_CATEGORIES } from '@/lib/demo-data';
 
 function getBaseUrl(): string {
   const url = import.meta.env.VITE_API_URL || '';
@@ -55,6 +56,7 @@ export async function getPost(
 }
 
 export async function getCategories(): Promise<BlogCategory[]> {
+  if (isDemoMode()) return DEMO_BLOG_CATEGORIES;
   const data = await fetchJson<{ categories: BlogCategory[] }>('/categories');
   return data.categories;
 }

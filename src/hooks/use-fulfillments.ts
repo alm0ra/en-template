@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getOrderFulfillments, downloadFile } from '@/lib/shop/service';
 import type { Fulfillment, Entitlement } from '@/lib/shop/types';
+import { isDemoMode, DEMO_FULFILLMENTS, DEMO_ENTITLEMENTS } from '@/lib/demo-data';
 
 export function useFulfillments(orderId: string | undefined) {
   const [fulfillments, setFulfillments] = useState<Fulfillment[]>([]);
@@ -10,6 +11,17 @@ export function useFulfillments(orderId: string | undefined) {
   const [error, setError] = useState<string | null>(null);
 
   const [accessToken, setAccessToken] = useState<string | undefined>();
+
+  if (isDemoMode()) {
+    return {
+      fulfillments: DEMO_FULFILLMENTS,
+      entitlements: DEMO_ENTITLEMENTS,
+      isLoading: false,
+      error: null,
+      download: async () => ({ download_url: '#' }),
+      refresh: () => {},
+    };
+  }
 
   const fetch = useCallback(async () => {
     if (!orderId) return;

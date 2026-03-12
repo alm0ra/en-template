@@ -2,11 +2,22 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getMyDigitalFulfillments, downloadFile } from '@/lib/shop/service';
 import type { DigitalFulfillmentWithToken } from '@/lib/shop/service';
+import { isDemoMode, DEMO_FULFILLMENTS } from '@/lib/demo-data';
 
 export function useMyEntitlements() {
   const [fulfillments, setFulfillments] = useState<DigitalFulfillmentWithToken[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  if (isDemoMode()) {
+    return {
+      fulfillments: DEMO_FULFILLMENTS.map(f => ({ ...f, download_token: 'demo-token' })),
+      isLoading: false,
+      error: null,
+      download: async () => ({ download_url: '#' }),
+      refresh: () => {},
+    };
+  }
 
   const fetch = useCallback(async () => {
     setIsLoading(true);

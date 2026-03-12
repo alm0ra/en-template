@@ -2,6 +2,7 @@
 // API calls to shop edge function -- follows payment/service.ts pattern
 // Supports dual-mode: Guest + Authenticated users
 
+import { isDemoMode, DEMO_CATEGORIES, DEMO_REVIEWS, DEMO_ORDERS } from '@/lib/demo-data';
 import type {
   Product,
   ProductCategory,
@@ -168,6 +169,7 @@ export async function getRelatedProducts(slug: string): Promise<Product[]> {
 }
 
 export async function getProductReviews(slug: string): Promise<ProductReview[]> {
+  if (isDemoMode()) return DEMO_REVIEWS as ProductReview[];
   const data = await fetchJson<{ reviews: ProductReview[] }>(
     `/products/${encodeURIComponent(slug)}/reviews`
   );
@@ -185,6 +187,7 @@ export async function submitReview(
 }
 
 export async function getCategories(): Promise<ProductCategory[]> {
+  if (isDemoMode()) return DEMO_CATEGORIES as ProductCategory[];
   const data = await fetchJson<{ categories: ProductCategory[] }>('/categories');
   return data.categories;
 }
@@ -214,6 +217,10 @@ export async function createOrder(
 }
 
 export async function getOrder(orderNumber: string): Promise<Order> {
+  if (isDemoMode()) {
+    const order = DEMO_ORDERS.find(o => o.order_number === orderNumber);
+    if (order) return order;
+  }
   const data = await fetchJson<{ order: Order }>(`/orders/${encodeURIComponent(orderNumber)}`);
   return data.order;
 }
@@ -350,6 +357,7 @@ export async function holdBookingSlot(
   sessionId?: string,
   holdMinutes?: number
 ): Promise<BookingHold> {
+  if (isDemoMode()) return { success: true, hold_id: 'demo-hold', held_until: new Date(Date.now() + 10*60*1000).toISOString(), slot_start: '', slot_end: '' } as any;
   return fetchJson<BookingHold>('/bookings/hold', {
     method: 'POST',
     body: JSON.stringify({ slot_id: slotId, session_id: sessionId, hold_minutes: holdMinutes }),

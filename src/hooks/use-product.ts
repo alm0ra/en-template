@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { getProduct } from '@/lib/shop/service';
 import type { Product } from '@/lib/shop/types';
+import { isDemoMode, DEMO_PRODUCTS } from '@/lib/demo-data';
 
 export function useProduct(slug: string | undefined) {
   const [result, setResult] = useState<{
@@ -13,6 +14,11 @@ export function useProduct(slug: string | undefined) {
     product: null,
     error: null,
   });
+
+  if (isDemoMode()) {
+    const product = DEMO_PRODUCTS.find(p => p.slug === slug) || null;
+    return { product, isLoading: false, error: product ? null : 'Product not found' };
+  }
 
   useEffect(() => {
     if (!slug) return;
