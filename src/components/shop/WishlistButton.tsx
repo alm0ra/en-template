@@ -22,7 +22,7 @@ export function WishlistButton({ productId, className }: WishlistButtonProps) {
         e.stopPropagation();
         toggle(productId);
       }}
-      title={active ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
+      title={active ? 'Remove from Wishlist' : 'Add to Wishlist'}
     >
       <Heart
         className={cn(

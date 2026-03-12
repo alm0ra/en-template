@@ -8,14 +8,14 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Loader2, CreditCard, Wallet } from 'lucide-react';
 import { usePayment } from '@/hooks/use-payment';
-import { GATEWAYS, formatAmount, tomansToRials } from '@/lib/payment/gateways';
+import { GATEWAYS, formatAmount } from '@/lib/payment/gateways';
 import type { PaymentGateway, PaymentResponse } from '@/lib/payment/types';
 import { cn } from '@/lib/utils';
 
 interface PaymentCardProps {
   /** Payment gateway (required - set by agent) */
   gateway: PaymentGateway;
-  /** Pre-filled amount (in Tomans for Iranian, USD for international) */
+  /** Pre-filled amount (in USD) */
   defaultAmount?: number;
   /** Fixed amount (user cannot change) */
   fixedAmount?: number;
@@ -39,11 +39,11 @@ export function PaymentCard({
   gateway,
   defaultAmount,
   fixedAmount,
-  description = 'پرداخت آنلاین',
+  description = 'Online Payment',
   orderId,
   onPaymentCreated,
   onError,
-  title = 'پرداخت آنلاین',
+  title = 'Online Payment',
   showGateway = false,
   className,
 }: PaymentCardProps) {
@@ -59,22 +59,18 @@ export function PaymentCard({
   });
 
   const gatewayConfig = GATEWAYS[gateway];
-  const isIranian = !gatewayConfig.isInternational;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const numericAmount = parseFloat(amount);
     if (isNaN(numericAmount) || numericAmount <= 0) {
-      onError?.('لطفا مبلغ صحیح وارد کنید');
+      onError?.('Please enter a valid amount');
       return;
     }
 
-    // Convert Tomans to Rials for Iranian gateways
-    const finalAmount = isIranian ? tomansToRials(numericAmount) : numericAmount;
-
     await createPayment({
-      amount: finalAmount,
+      amount: numericAmount,
       description,
       orderId,
     });
@@ -82,7 +78,7 @@ export function PaymentCard({
 
   const displayAmount = amount
     ? formatAmount(
-        isIranian ? tomansToRials(parseFloat(amount) || 0) : parseFloat(amount) || 0,
+        parseFloat(amount) || 0,
         gatewayConfig.defaultCurrency
       )
     : '';
@@ -103,7 +99,7 @@ export function PaymentCard({
             <div className="flex items-center gap-2 p-3 bg-muted rounded-lg">
               <CreditCard className="h-5 w-5 text-muted-foreground" />
               <span className="font-medium">
-                {gatewayConfig.nameFa}
+                {gatewayConfig.name}
               </span>
             </div>
           )}
@@ -111,25 +107,16 @@ export function PaymentCard({
           {/* Amount Input */}
           <div className="space-y-2">
             <Label htmlFor="amount">
-              مبلغ ({isIranian ? 'تومان' : gatewayConfig.defaultCurrency})
+              Amount ({gatewayConfig.defaultCurrency})
             </Label>
             <Input
               id="amount"
               type="number"
-              placeholder={`حداقل ${
-                isIranian
-                  ? gatewayConfig.minAmount / 10
-                  : gatewayConfig.minAmount
-              }`}
+              placeholder={`Minimum ${gatewayConfig.minAmount}`}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               disabled={isLoading || fixedAmount !== undefined}
-              min={
-                isIranian
-                  ? gatewayConfig.minAmount / 10
-                  : gatewayConfig.minAmount
-              }
-              dir="ltr"
+              min={gatewayConfig.minAmount}
               className="text-left"
             />
             {amount && parseFloat(amount) > 0 && (
@@ -154,12 +141,12 @@ export function PaymentCard({
             {isLoading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                در حال انتقال به درگاه...
+                Redirecting to payment...
               </>
             ) : (
               <>
                 <CreditCard className="h-4 w-4" />
-                پرداخت {displayAmount || ''}
+                Pay {displayAmount || ''}
               </>
             )}
           </Button>

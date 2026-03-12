@@ -21,7 +21,7 @@ export function useFulfillments(orderId: string | undefined) {
       setEntitlements(data.entitlements);
       if (data.access_token) setAccessToken(data.access_token);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت اطلاعات تحویل');
+      setError(err instanceof Error ? err.message : 'Failed to fetch fulfillment info');
     } finally {
       setIsLoading(false);
     }

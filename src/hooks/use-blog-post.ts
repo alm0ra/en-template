@@ -38,7 +38,7 @@ export function useBlogPost(slug: string | undefined) {
             slug,
             post: null,
             comments: [],
-            error: err instanceof Error ? err.message : 'خطا در بارگذاری مطلب',
+            error: err instanceof Error ? err.message : 'Failed to load post',
           });
         }
       });

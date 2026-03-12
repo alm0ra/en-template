@@ -26,7 +26,7 @@ export function useCheckout(options?: UseCheckoutOptions) {
         // Don't call onSuccess here - only after payment is complete
         return result;
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'خطا در ثبت سفارش';
+        const msg = err instanceof Error ? err.message : 'Failed to place order';
         setError(msg);
         options?.onError?.(msg);
         return null;
@@ -42,7 +42,7 @@ export function useCheckout(options?: UseCheckoutOptions) {
       setIsLoading(true);
       setError(null);
       try {
-        const integrationId = options?.integrationId || 'zibal';
+        const integrationId = options?.integrationId || 'stripe';
         const baseCallbackUrl = options?.callbackUrl || `${window.location.origin}/payment/callback`;
         // Include orderNumber in callback URL so it's available after payment
         const callbackUrl = orderNumber
@@ -52,10 +52,10 @@ export function useCheckout(options?: UseCheckoutOptions) {
         if (result.success && result.payment_url) {
           window.location.href = result.payment_url;
         } else {
-          throw new Error(result.error || 'خطا در شروع پرداخت');
+          throw new Error(result.error || 'Failed to start payment');
         }
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'خطا در شروع پرداخت';
+        const msg = err instanceof Error ? err.message : 'Failed to start payment';
         setError(msg);
         options?.onError?.(msg);
       } finally {
@@ -73,7 +73,7 @@ export function useCheckout(options?: UseCheckoutOptions) {
       setOrder(result);
       return result;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'سفارش یافت نشد';
+      const msg = err instanceof Error ? err.message : 'Order not found';
       setError(msg);
       return null;
     } finally {

@@ -25,14 +25,14 @@ export function CartDrawer({ open, onClose, onCheckout, className }: CartDrawerP
 
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
-      <SheetContent side="left" className={cn('flex flex-col w-full sm:max-w-md', className)} dir="rtl">
+      <SheetContent side="right" className={cn('flex flex-col w-full sm:max-w-md', className)}>
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5" />
-            سبد خرید
+            Shopping Cart
             {count > 0 && (
               <span className="text-sm font-normal text-muted-foreground">
-                ({count} مورد)
+                ({count} items)
               </span>
             )}
           </SheetTitle>
@@ -41,7 +41,7 @@ export function CartDrawer({ open, onClose, onCheckout, className }: CartDrawerP
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground gap-3">
             <ShoppingBag className="h-12 w-12" />
-            <p>سبد خرید شما خالی است</p>
+            <p>Your cart is empty</p>
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto -mx-6 px-6 space-y-3 py-2">
@@ -123,14 +123,14 @@ export function CartDrawer({ open, onClose, onCheckout, className }: CartDrawerP
           <SheetFooter className="flex-col gap-3 sm:flex-col">
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="font-medium">جمع کل:</span>
+              <span className="font-medium">Total:</span>
               <PriceTag price={total} currency={currency} className="text-lg" />
             </div>
             <Button className="w-full" onClick={onCheckout}>
-              ادامه خرید و پرداخت
+              Proceed to Checkout
             </Button>
             <Button variant="ghost" size="sm" className="w-full text-destructive" onClick={clear}>
-              پاک کردن سبد
+              Clear Cart
             </Button>
           </SheetFooter>
         )}

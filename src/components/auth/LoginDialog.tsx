@@ -56,13 +56,13 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-sm" dir="rtl">
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>{step === 'phone' ? 'ورود به حساب' : 'کد تأیید'}</DialogTitle>
+          <DialogTitle>{step === 'phone' ? 'Sign In' : 'Verification Code'}</DialogTitle>
           <DialogDescription>
             {step === 'phone'
-              ? 'شماره موبایل خود را وارد کنید'
-              : `کد ارسال شده به ${phone} را وارد کنید`}
+              ? 'Enter your phone number'
+              : `Enter the code sent to ${phone}`}
           </DialogDescription>
         </DialogHeader>
 
@@ -70,8 +70,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
           <form onSubmit={handleSendOtp} className="space-y-4">
             <Input
               type="tel"
-              dir="ltr"
-              placeholder="09123456789"
+              placeholder="+1 (555) 123-4567"
               value={phone}
               onChange={(e) => setPhone(toEnDigits(e.target.value))}
               className="text-center text-lg tracking-wider"
@@ -79,17 +78,16 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
             />
             {error && <p className="text-sm text-destructive text-center">{error}</p>}
             <Button type="submit" className="w-full" disabled={isLoading || !phone.trim()}>
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin ml-2" /> : null}
-              ارسال کد تأیید
+              {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+              Send Verification Code
             </Button>
           </form>
         ) : (
           <form onSubmit={handleVerify} className="space-y-4">
             <Input
               type="text"
-              dir="ltr"
               inputMode="numeric"
-              placeholder="کد ۶ رقمی"
+              placeholder="6-digit code"
               value={code}
               onChange={(e) => setCode(toEnDigits(e.target.value).replace(/\D/g, '').slice(0, 6))}
               className="text-center text-2xl tracking-[0.5em] font-mono"
@@ -98,15 +96,15 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
             />
             {error && <p className="text-sm text-destructive text-center">{error}</p>}
             <Button type="submit" className="w-full" disabled={isLoading || code.length !== 6}>
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin ml-2" /> : null}
-              تأیید
+              {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+              Verify
             </Button>
             <button
               type="button"
               onClick={() => { setStep('phone'); setCode(''); }}
               className="w-full text-sm text-muted-foreground hover:text-foreground text-center"
             >
-              تغییر شماره موبایل
+              Change phone number
             </button>
           </form>
         )}

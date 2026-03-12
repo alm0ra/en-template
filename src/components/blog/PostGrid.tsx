@@ -50,7 +50,7 @@ export function PostGrid({
   if (posts.length === 0) {
     return (
       <div className={cn('text-center py-12 text-muted-foreground', className)}>
-        مطلبی یافت نشد
+        No posts found
       </div>
     );
   }
@@ -65,7 +65,7 @@ export function PostGrid({
       {!externalPosts && pagination.hasMore && (
         <div className="flex justify-center">
           <Button variant="outline" onClick={loadMore}>
-            مطالب بیشتر
+            Load More
           </Button>
         </div>
       )}

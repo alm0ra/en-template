@@ -1,6 +1,6 @@
 // Shop Types - matching shop edge function responses
 
-// ─── Product Types ───────────────────────────────────────────
+// --- Product Types ---
 
 export type ProductKind = 'physical' | 'digital' | 'license_key' | 'booking' | 'course' | 'subscription' | 'manual';
 export type BillingModel = 'one_time' | 'recurring';
@@ -69,7 +69,7 @@ export interface ProductCategory {
   sort_order: number;
 }
 
-// ─── Cart ────────────────────────────────────────────────────
+// --- Cart ---
 
 export interface CartItem {
   product: Product;
@@ -79,7 +79,7 @@ export interface CartItem {
   variant_choice?: Record<string, string>;
 }
 
-// ─── Orders ──────────────────────────────────────────────────
+// --- Orders ---
 
 export type OrderStatus =
   | 'pending' | 'paid' | 'processing' | 'shipped' | 'delivered'
@@ -130,7 +130,7 @@ export interface CustomerInfo {
   notes?: string;
 }
 
-// ─── Checkout & Payment ──────────────────────────────────────
+// --- Checkout & Payment ---
 
 export interface CheckoutRequest {
   order_id: string;
@@ -146,7 +146,7 @@ export interface CheckoutResponse {
   error?: string;
 }
 
-// ─── Pagination ──────────────────────────────────────────────
+// --- Pagination ---
 
 export interface Pagination {
   page: number;
@@ -160,7 +160,7 @@ export interface PaginatedResponse<T> {
   pagination: Pagination;
 }
 
-// ─── Reviews ─────────────────────────────────────────────────
+// --- Reviews ---
 
 export interface ProductReview {
   id: string;
@@ -182,7 +182,7 @@ export interface ProductFilterParams {
   max_price?: number;
 }
 
-// ─── Booking ─────────────────────────────────────────────────
+// --- Booking ---
 
 export interface BookingResource {
   id: string;
@@ -212,7 +212,7 @@ export interface BookingHold {
   slot_end: string;
 }
 
-// ─── Subscriptions ───────────────────────────────────────────
+// --- Subscriptions ---
 
 export type SubscriptionStatus = 'active' | 'paused' | 'cancelled' | 'expired' | 'past_due';
 
@@ -238,7 +238,7 @@ export interface Subscription {
   };
 }
 
-// ─── Courses ─────────────────────────────────────────────────
+// --- Courses ---
 
 export interface CourseModule {
   id: string;
@@ -285,7 +285,7 @@ export interface CourseProgress {
   completed_at?: string;
 }
 
-// ─── Fulfillment & Entitlements ──────────────────────────────
+// --- Fulfillment & Entitlements ---
 
 export type FulfillmentStatus = 'pending' | 'processing' | 'fulfilled' | 'failed' | 'expired' | 'cancelled';
 

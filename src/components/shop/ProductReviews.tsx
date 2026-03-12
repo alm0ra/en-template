@@ -34,10 +34,10 @@ function RatingSummary({ reviews }: { reviews: ProductReview[] }) {
   return (
     <div className="flex gap-8 items-start pb-6">
       <div className="flex flex-col items-center gap-1 shrink-0">
-        <span className="text-4xl font-bold">{stats.avg.toFixed(1).replace('.', '٫')}</span>
+        <span className="text-4xl font-bold">{stats.avg.toFixed(1)}</span>
         <StarRating value={Math.round(stats.avg)} readonly size="sm" />
         <span className="text-xs text-muted-foreground mt-1">
-          از {stats.total.toLocaleString('fa-IR')} نظر
+          from {stats.total} reviews
         </span>
       </div>
       <div className="flex-1 space-y-1.5 pt-1">
@@ -46,7 +46,7 @@ function RatingSummary({ reviews }: { reviews: ProductReview[] }) {
           const pct = stats.total > 0 ? (count / stats.total) * 100 : 0;
           return (
             <div key={star} className="flex items-center gap-2 text-sm">
-              <span className="w-3 text-muted-foreground tabular-nums">{star.toLocaleString('fa-IR')}</span>
+              <span className="w-3 text-muted-foreground tabular-nums">{star}</span>
               <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
                 <div
                   className="h-full rounded-full bg-yellow-400 transition-all"
@@ -54,7 +54,7 @@ function RatingSummary({ reviews }: { reviews: ProductReview[] }) {
                 />
               </div>
               <span className="w-6 text-xs text-muted-foreground tabular-nums text-left">
-                {count.toLocaleString('fa-IR')}
+                {count}
               </span>
             </div>
           );
@@ -92,17 +92,17 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.author_name || !form.rating) {
-      toast({ title: 'خطا', description: 'نام و امتیاز الزامی است', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Name and rating are required', variant: 'destructive' });
       return;
     }
     setSubmitting(true);
     try {
       await submitReview(slug, form);
-      toast({ title: 'با تشکر', description: 'نظر شما پس از تأیید نمایش داده می‌شود' });
+      toast({ title: 'Thank you', description: 'Your review will be displayed after approval' });
       setForm({ author_name: '', author_email: '', rating: 0, title: '', content: '' });
       setShowForm(false);
     } catch {
-      toast({ title: 'خطا', description: 'ارسال نظر با مشکل مواجه شد', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Failed to submit review', variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
@@ -120,7 +120,7 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
             className="rounded-full shrink-0"
             onClick={() => setShowForm(!showForm)}
           >
-            {showForm ? 'بستن' : 'ثبت نظر'}
+            {showForm ? 'Close' : 'Write a Review'}
           </Button>
         </div>
       )}
@@ -129,12 +129,12 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
       {showForm && (
         <form onSubmit={handleSubmit} className="space-y-4 p-5 rounded-2xl bg-muted/30 border">
           <div className="space-y-2">
-            <Label className="text-sm">امتیاز شما</Label>
+            <Label className="text-sm">Your Rating</Label>
             <StarRating value={form.rating} onChange={(v) => setForm({ ...form, rating: v })} />
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-sm">نام</Label>
+              <Label className="text-sm">Name</Label>
               <Input
                 className="rounded-xl"
                 value={form.author_name}
@@ -142,10 +142,9 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-sm">ایمیل (اختیاری)</Label>
+              <Label className="text-sm">Email (optional)</Label>
               <Input
                 type="email"
-                dir="ltr"
                 className="rounded-xl"
                 value={form.author_email}
                 onChange={(e) => setForm({ ...form, author_email: e.target.value })}
@@ -153,7 +152,7 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
             </div>
           </div>
           <div className="space-y-2">
-            <Label className="text-sm">عنوان (اختیاری)</Label>
+            <Label className="text-sm">Title (optional)</Label>
             <Input
               className="rounded-xl"
               value={form.title}
@@ -161,7 +160,7 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-sm">متن نظر</Label>
+            <Label className="text-sm">Review</Label>
             <Textarea
               rows={3}
               className="rounded-xl resize-none"
@@ -171,18 +170,18 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
           </div>
           <Button type="submit" disabled={submitting} className="gap-2 rounded-full">
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            ارسال نظر
+            Submit Review
           </Button>
         </form>
       )}
 
       {isLoading && (
-        <div className="text-center text-sm text-muted-foreground py-8">در حال بارگذاری...</div>
+        <div className="text-center text-sm text-muted-foreground py-8">Loading...</div>
       )}
 
       {!isLoading && reviews.length === 0 && (
         <div className="text-center text-sm text-muted-foreground py-8">
-          هنوز نظری ثبت نشده. اولین نفر باشید!
+          No reviews yet. Be the first!
         </div>
       )}
 
@@ -199,12 +198,12 @@ export function ProductReviews({ slug, className }: ProductReviewsProps) {
                       <span className="text-sm font-medium">{review.author_name}</span>
                       {review.is_verified_purchase && (
                         <span className="text-[11px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full">
-                          خریدار
+                          Verified Buyer
                         </span>
                       )}
                     </div>
                     <span className="text-xs text-muted-foreground shrink-0">
-                      {new Date(review.created_at).toLocaleDateString('fa-IR')}
+                      {new Date(review.created_at).toLocaleDateString('en-US')}
                     </span>
                   </div>
                   <StarRating value={review.rating} readonly size="sm" />

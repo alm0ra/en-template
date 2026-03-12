@@ -49,11 +49,11 @@ export class ErrorBoundary extends Component<Props, State> {
               <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
-              <CardTitle className="text-lg">خطایی رخ داده است</CardTitle>
+              <CardTitle className="text-lg">Something went wrong</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                متأسفانه مشکلی در نمایش این بخش پیش آمده است.
+                An error occurred while rendering this section.
               </p>
               {import.meta.env.DEV && this.state.error && (
                 <pre className="mt-4 max-h-32 overflow-auto rounded bg-muted p-3 text-start text-xs">
@@ -63,7 +63,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </CardContent>
             <CardFooter className="justify-center">
               <Button variant="outline" onClick={this.handleRetry}>
-                تلاش مجدد
+                Try Again
               </Button>
             </CardFooter>
           </Card>

@@ -14,7 +14,7 @@ interface PostCardProps {
 
 function formatDate(date?: string): string {
   if (!date) return '';
-  return new Date(date).toLocaleDateString('fa-IR', {
+  return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -60,13 +60,13 @@ export function PostCard({ post, showExcerpt = true, className }: PostCardProps)
             {post.reading_time && (
               <span className="flex items-center gap-1">
                 <Clock className="h-3 w-3" />
-                {post.reading_time} دقیقه
+                {post.reading_time} min
               </span>
             )}
             {post.views > 0 && (
               <span className="flex items-center gap-1">
                 <Eye className="h-3 w-3" />
-                {post.views.toLocaleString('fa-IR')}
+                {post.views.toLocaleString('en-US')}
               </span>
             )}
           </div>

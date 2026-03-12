@@ -41,7 +41,7 @@ export function ProductCard({
     addItem(product);
     onAddToCart?.(product);
     toast({
-      title: 'به سبد اضافه شد',
+      title: 'Added to cart',
       description: product.name,
     });
   };
@@ -71,18 +71,18 @@ export function ProductCard({
         {/* Overlays */}
         <WishlistButton
           productId={product.id}
-          className="absolute top-2.5 left-2.5 bg-background/80 backdrop-blur-sm hover:bg-background h-8 w-8"
+          className="absolute top-2.5 right-2.5 bg-background/80 backdrop-blur-sm hover:bg-background h-8 w-8"
         />
 
         {hasDiscount && !outOfStock && (
-          <div className="absolute top-2.5 right-2.5 bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
-            {discountPercent}%−
+          <div className="absolute top-2.5 left-2.5 bg-red-500 text-white text-xs font-bold rounded-full px-2 py-0.5">
+            {discountPercent}% OFF
           </div>
         )}
 
         {outOfStock && (
-          <div className="absolute bottom-2.5 right-2.5 bg-background/90 backdrop-blur-sm text-xs font-medium text-muted-foreground px-2.5 py-1 rounded-full">
-            ناموجود
+          <div className="absolute bottom-2.5 left-2.5 bg-background/90 backdrop-blur-sm text-xs font-medium text-muted-foreground px-2.5 py-1 rounded-full">
+            Out of Stock
           </div>
         )}
 
@@ -95,7 +95,7 @@ export function ProductCard({
               onClick={handleAdd}
             >
               <ShoppingCart className="h-3.5 w-3.5" />
-              افزودن به سبد
+              Add to Cart
             </Button>
           </div>
         )}

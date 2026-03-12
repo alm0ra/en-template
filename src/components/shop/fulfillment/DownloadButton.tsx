@@ -44,7 +44,7 @@ export function DownloadButton({ fileName, sizeBytes, downloadCount, maxDownload
           {sizeBytes && <span>{formatSize(sizeBytes)}</span>}
           {maxDownloads !== undefined && downloadCount !== undefined && (
             <span>
-              {downloadCount.toLocaleString('fa-IR')}/{maxDownloads.toLocaleString('fa-IR')} دانلود
+              {downloadCount}/{maxDownloads} downloads
             </span>
           )}
         </div>
@@ -57,7 +57,7 @@ export function DownloadButton({ fileName, sizeBytes, downloadCount, maxDownload
         disabled={exhausted || loading}
       >
         {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-        {exhausted ? 'پایان دانلود' : 'دانلود'}
+        {exhausted ? 'Limit Reached' : 'Download'}
       </Button>
     </div>
   );

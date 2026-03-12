@@ -39,11 +39,10 @@ export function BookingHoldBanner({ expiresAt, onExpired, className }: BookingHo
     )}>
       <Clock className="h-4 w-4 shrink-0" />
       <span>
-        رزرو شما تا{' '}
-        <span className="font-mono font-medium" dir="ltr">
+        Your booking is held for{' '}
+        <span className="font-mono font-medium">
           {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
         </span>
-        {' '}دقیقه نگه داشته شده
       </span>
     </div>
   );

@@ -5,46 +5,46 @@ import { Code, CreditCard, Blocks, Languages } from "lucide-react";
 const features = [
   {
     icon: Blocks,
-    title: "۴۰+ کامپوننت آماده",
-    description: "مجموعه کاملی از کامپوننت‌های shadcn/ui با پشتیبانی RTL",
+    title: "40+ Ready Components",
+    description: "A complete set of shadcn/ui components with full LTR support",
   },
   {
     icon: Languages,
-    title: "فارسی‌سازی کامل",
-    description: "تقویم شمسی، اعداد فارسی، فونت وزیرمتن",
+    title: "Full Localization",
+    description: "Internationalized date handling, modern typography, clean design",
   },
   {
     icon: Code,
-    title: "توابع کاربردی",
-    description: "اعتبارسنجی موبایل و کارت بانکی، فرم‌های آماده با Zod",
+    title: "Useful Utilities",
+    description: "Phone and card validation, ready-made forms with Zod",
   },
   {
     icon: CreditCard,
-    title: "زیرساخت پرداخت",
-    description: "اتصال به ۷ درگاه ایرانی و بین‌المللی",
+    title: "Payment Infrastructure",
+    description: "Integration with multiple international payment gateways",
   },
 ];
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-background" dir="ltr">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-6">
 
         {/* Header */}
         <header className="flex items-center justify-between py-6">
-          <span className="text-sm text-muted-foreground">noqte-template</span>
+          <span className="text-sm text-muted-foreground">fardino-template</span>
         </header>
 
         {/* Hero */}
         <main className="flex flex-1 flex-col justify-center py-16">
           <div className="space-y-6">
             <div className="space-y-3">
-              <Badge variant="secondary" className="font-normal">نسخه ۲.۰</Badge>
+              <Badge variant="secondary" className="font-normal">Version 2.0</Badge>
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                نقطه
+                Fardino
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                این صفحه را ویرایش کنید و پروژه خود را بسازید.
+                Edit this page and build your project.
               </p>
             </div>
 
@@ -70,7 +70,7 @@ const Index = () => {
 
         {/* Footer */}
         <footer className="py-6 text-center text-xs text-muted-foreground">
-          ساخته شده با React، TypeScript و shadcn/ui
+          Built with React, TypeScript, and shadcn/ui
         </footer>
 
       </div>

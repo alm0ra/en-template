@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-/** Convert Persian/Arabic digits (۰-۹ / ٠-٩) to English (0-9) */
+/** Normalize digit characters to ASCII 0-9 (no-op for English input, kept for API compatibility) */
 export function toEnDigits(str: string): string {
   return str
     .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))

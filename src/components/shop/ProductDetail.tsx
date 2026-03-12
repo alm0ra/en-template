@@ -31,17 +31,17 @@ interface ProductDetailProps {
 
 function buildSpecs(product: Product) {
   const specs: { label: string; value: string }[] = [];
-  if (product.sku) specs.push({ label: 'کد محصول', value: product.sku });
-  if (product.category) specs.push({ label: 'دسته‌بندی', value: product.category });
-  if (product.weight) specs.push({ label: 'وزن', value: `${product.weight.toLocaleString('fa-IR')} گرم` });
+  if (product.sku) specs.push({ label: 'SKU', value: product.sku });
+  if (product.category) specs.push({ label: 'Category', value: product.category });
+  if (product.weight) specs.push({ label: 'Weight', value: `${product.weight} g` });
   if (product.dimensions) {
     const d = product.dimensions as Record<string, number>;
     if (d.width && d.height) {
       const parts = [d.width, d.height, d.depth].filter(Boolean);
-      specs.push({ label: 'ابعاد', value: parts.map(v => v!.toLocaleString('fa-IR')).join(' × ') + ' سانتی‌متر' });
+      specs.push({ label: 'Dimensions', value: parts.join(' x ') + ' cm' });
     }
   }
-  if (product.stock > 0) specs.push({ label: 'موجودی', value: product.stock <= 5 ? `${product.stock.toLocaleString('fa-IR')} عدد` : 'موجود' });
+  if (product.stock > 0) specs.push({ label: 'Availability', value: product.stock <= 5 ? `${product.stock} units` : 'In Stock' });
   return specs;
 }
 
@@ -69,29 +69,18 @@ function MiniShareBar({ productName }: { productName: string }) {
   return (
     <div className="flex items-center gap-1">
       <a
-        href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-        title="تلگرام"
-      >
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-        </svg>
-      </a>
-      <a
         href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
         className="h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-        title="واتساپ"
+        title="WhatsApp"
       >
         <MessageCircle className="h-4 w-4" />
       </a>
       <button
         onClick={copyLink}
         className="h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-        title={copied ? 'کپی شد' : 'کپی لینک'}
+        title={copied ? 'Copied' : 'Copy Link'}
       >
         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       </button>
@@ -148,7 +137,7 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
   if (error || !product) {
     return (
       <div className={cn('text-center py-20 text-muted-foreground', className)}>
-        {error || 'محصول یافت نشد'}
+        {error || 'Product not found'}
       </div>
     );
   }
@@ -177,8 +166,8 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
     addItem(product, quantity, selectedVariant, selectedSku?.id, hasSku ? variantChoice : undefined);
     onAddToCart?.(product);
     toast({
-      title: 'به سبد خرید اضافه شد',
-      description: `${quantity.toLocaleString('fa-IR')} عدد ${product.name}`,
+      title: 'Added to cart',
+      description: `${quantity} x ${product.name}`,
     });
   };
 
@@ -225,26 +214,26 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
               {images.length > 0 && (
                 <div className="absolute bottom-4 left-4 bg-background/80 backdrop-blur-sm rounded-full px-3 py-1.5 text-xs text-muted-foreground opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1.5">
                   <ZoomIn className="h-3.5 w-3.5" />
-                  بزرگ‌نمایی
+                  Zoom
                 </div>
               )}
 
               {hasDiscount && (
-                <div className="absolute top-4 right-4 bg-red-500 text-white text-sm font-bold rounded-full px-3 py-1">
-                  {discountPercent}%−
+                <div className="absolute top-4 left-4 bg-red-500 text-white text-sm font-bold rounded-full px-3 py-1">
+                  {discountPercent}% OFF
                 </div>
               )}
 
               {images.length > 1 && (
                 <>
                   <button
-                    onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                    onClick={(e) => { e.stopPropagation(); prevImage(); }}
                     className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity hover:bg-background"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
                   <button
-                    onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                    onClick={(e) => { e.stopPropagation(); nextImage(); }}
                     className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity hover:bg-background"
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -340,12 +329,12 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
               <div className="space-y-1">
                 {product.billing_period && (
                   <p className="text-sm text-muted-foreground">
-                    دوره پرداخت: {product.billing_period === 'monthly' ? 'ماهانه' : product.billing_period === 'yearly' ? 'سالانه' : product.billing_period === 'weekly' ? 'هفتگی' : product.billing_period}
+                    Billing period: {product.billing_period === 'monthly' ? 'Monthly' : product.billing_period === 'yearly' ? 'Yearly' : product.billing_period === 'weekly' ? 'Weekly' : product.billing_period}
                   </p>
                 )}
                 {product.trial_days && product.trial_days > 0 && (
                   <p className="text-sm text-emerald-600 dark:text-emerald-400">
-                    {product.trial_days.toLocaleString('fa-IR')} روز استفاده رایگان
+                    {product.trial_days} days free trial
                   </p>
                 )}
               </div>
@@ -354,14 +343,14 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
             {/* Digital product info */}
             {(product.product_kind === 'digital' || product.product_kind === 'license_key') && (
               <p className="text-sm text-muted-foreground">
-                {product.product_kind === 'digital' ? 'پس از خرید، لینک دانلود در اختیار شما قرار می‌گیرد' : 'پس از خرید، کلید لایسنس برای شما ارسال می‌شود'}
+                {product.product_kind === 'digital' ? 'After purchase, you will receive a download link' : 'After purchase, a license key will be sent to you'}
               </p>
             )}
 
             {/* Booking duration */}
             {product.product_kind === 'booking' && product.booking_duration_minutes && (
               <p className="text-sm text-muted-foreground">
-                مدت هر جلسه: {product.booking_duration_minutes.toLocaleString('fa-IR')} دقیقه
+                Session duration: {product.booking_duration_minutes} minutes
               </p>
             )}
 
@@ -372,14 +361,14 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   <span className="text-muted-foreground">
                     {product.stock <= 5
-                      ? `فقط ${product.stock.toLocaleString('fa-IR')} عدد باقی مانده`
-                      : 'موجود در انبار'}
+                      ? `Only ${product.stock} left in stock`
+                      : 'In Stock'}
                   </span>
                 </>
               ) : (
                 <>
                   <span className="h-2 w-2 rounded-full bg-red-400" />
-                  <span className="text-muted-foreground">ناموجود</span>
+                  <span className="text-muted-foreground">Out of Stock</span>
                 </>
               )}
             </div>
@@ -430,7 +419,7 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
                   onClick={() => navigate(`/shop/${product.slug}/book`)}
                 >
                   <Calendar className="h-4 w-4" />
-                  انتخاب زمان و رزرو
+                  Select Time & Book
                 </Button>
               ) : (
                 <>
@@ -444,7 +433,7 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
                       <Minus className="h-4 w-4" />
                     </Button>
                     <span className="w-8 text-center font-semibold tabular-nums select-none">
-                      {quantity.toLocaleString('fa-IR')}
+                      {quantity}
                     </span>
                     <Button
                       variant="ghost"
@@ -462,12 +451,12 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
                   >
                     <ShoppingCart className="h-4 w-4" />
                     {effectiveOutOfStock
-                      ? 'ناموجود'
+                      ? 'Out of Stock'
                       : product.product_kind === 'subscription'
-                        ? 'خرید اشتراک'
+                        ? 'Subscribe'
                         : product.product_kind === 'course'
-                          ? 'ثبت‌نام در دوره'
-                          : 'افزودن به سبد خرید'}
+                          ? 'Enroll in Course'
+                          : 'Add to Cart'}
                   </Button>
                 </>
               )}
@@ -488,26 +477,26 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
         </div>
 
         {/* Bottom: Tabs */}
-        <Tabs defaultValue="description" dir="rtl">
+        <Tabs defaultValue="description">
           <TabsList className="w-full justify-start bg-transparent border-b rounded-none p-0 h-auto gap-0">
             {descriptionHtml && (
               <TabsTrigger value="description" className={tabTriggerClass}>
-                توضیحات
+                Description
               </TabsTrigger>
             )}
             {specs.length > 0 && (
               <TabsTrigger value="specs" className={tabTriggerClass}>
-                مشخصات
+                Specifications
               </TabsTrigger>
             )}
             {product.tags && product.tags.length > 0 && (
               <TabsTrigger value="tags" className={tabTriggerClass}>
-                برچسب‌ها
+                Tags
               </TabsTrigger>
             )}
             {slug && (
               <TabsTrigger value="reviews" className={tabTriggerClass}>
-                نظرات{product.review_count ? ` (${product.review_count.toLocaleString('fa-IR')})` : ''}
+                Reviews{product.review_count ? ` (${product.review_count})` : ''}
               </TabsTrigger>
             )}
           </TabsList>
@@ -581,7 +570,7 @@ export function ProductDetail({ slug, product: externalProduct, onAddToCart, cla
             onClick={handleAdd}
           >
             <ShoppingCart className="h-4 w-4" />
-            افزودن به سبد
+            Add to Cart
           </Button>
         </div>
       </div>

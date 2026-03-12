@@ -15,7 +15,7 @@ export function useMyCourses() {
       const data = await getMyCourses();
       setCourses(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت دوره‌ها');
+      setError(err instanceof Error ? err.message : 'Failed to fetch courses');
     } finally {
       setIsLoading(false);
     }
@@ -41,7 +41,7 @@ export function useCourseContent(courseId: string | undefined) {
       setModules(data.modules);
       setProgress(data.progress);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت محتوای دوره');
+      setError(err instanceof Error ? err.message : 'Failed to fetch course content');
     } finally {
       setIsLoading(false);
     }

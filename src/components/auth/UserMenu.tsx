@@ -23,7 +23,7 @@ export function UserMenu() {
       <>
         <Button variant="ghost" size="sm" className="gap-2" onClick={() => setLoginOpen(true)}>
           <User className="h-4 w-4" />
-          <span className="hidden sm:inline">ورود</span>
+          <span className="hidden sm:inline">Sign In</span>
         </Button>
         <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} />
       </>
@@ -31,7 +31,7 @@ export function UserMenu() {
   }
 
   return (
-    <DropdownMenu dir="rtl">
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full">
           <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
@@ -41,19 +41,19 @@ export function UserMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
         {user?.phone && (
-          <div className="px-2 py-1.5 text-sm text-muted-foreground" dir="ltr">
+          <div className="px-2 py-1.5 text-sm text-muted-foreground">
             {user.phone}
           </div>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => navigate('/dashboard')}>
-          <LayoutDashboard className="h-4 w-4 ml-2" />
-          پنل کاربری
+          <LayoutDashboard className="h-4 w-4 mr-2" />
+          Dashboard
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={logout}>
-          <LogOut className="h-4 w-4 ml-2" />
-          خروج
+          <LogOut className="h-4 w-4 mr-2" />
+          Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

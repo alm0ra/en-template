@@ -19,7 +19,7 @@ export function useBookingSlots(productId: string | undefined) {
       setSlots(data.slots);
       setResources(data.resources);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت زمان‌ها');
+      setError(err instanceof Error ? err.message : 'Failed to fetch booking slots');
     } finally {
       setIsLoading(false);
     }

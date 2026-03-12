@@ -64,7 +64,7 @@ export function BlogSearch({ onSearch, className }: BlogSearchProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setShowResults(true)}
-          placeholder="جستجو در مطالب..."
+          placeholder="Search posts..."
           className="pr-9 h-10"
         />
         {query && (

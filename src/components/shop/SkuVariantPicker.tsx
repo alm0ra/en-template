@@ -117,10 +117,10 @@ export function SkuVariantPicker({ product, onSkuChange, className }: SkuVariant
             className="text-lg"
           />
           {matchedSku.stock <= 0 ? (
-            <span className="text-sm text-destructive">ناموجود</span>
+            <span className="text-sm text-destructive">Out of Stock</span>
           ) : matchedSku.stock <= 5 ? (
             <span className="text-sm text-muted-foreground">
-              فقط {matchedSku.stock.toLocaleString('fa-IR')} عدد
+              Only {matchedSku.stock} left
             </span>
           ) : null}
         </div>

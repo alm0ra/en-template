@@ -9,18 +9,18 @@ import { PriceTag } from '../PriceTag';
 import type { Subscription, SubscriptionStatus } from '@/lib/shop/types';
 
 const STATUS_MAP: Record<SubscriptionStatus, { label: string; color: string }> = {
-  active: { label: 'فعال', color: 'bg-green-100 text-green-800' },
-  paused: { label: 'متوقف', color: 'bg-yellow-100 text-yellow-800' },
-  past_due: { label: 'عقب‌افتاده', color: 'bg-orange-100 text-orange-800' },
-  cancelled: { label: 'لغو شده', color: 'bg-red-100 text-red-800' },
-  expired: { label: 'منقضی', color: 'bg-gray-100 text-gray-800' },
+  active: { label: 'Active', color: 'bg-green-100 text-green-800' },
+  paused: { label: 'Paused', color: 'bg-yellow-100 text-yellow-800' },
+  past_due: { label: 'Past Due', color: 'bg-orange-100 text-orange-800' },
+  cancelled: { label: 'Cancelled', color: 'bg-red-100 text-red-800' },
+  expired: { label: 'Expired', color: 'bg-gray-100 text-gray-800' },
 };
 
 const PERIOD_LABELS: Record<string, string> = {
-  monthly: 'ماهانه',
-  yearly: 'سالانه',
-  weekly: 'هفتگی',
-  quarterly: 'سه‌ماهه',
+  monthly: 'Monthly',
+  yearly: 'Yearly',
+  weekly: 'Weekly',
+  quarterly: 'Quarterly',
 };
 
 interface SubscriptionCardProps {
@@ -37,7 +37,7 @@ export function SubscriptionCard({ subscription, onCancel, onRenew, className }:
   const canCancel = subscription.status === 'active';
   const canRenew = subscription.status === 'cancelled' || subscription.status === 'expired';
 
-  const productName = subscription.product?.name || 'اشتراک';
+  const productName = subscription.product?.name || 'Subscription';
   const productImage = subscription.product?.images?.[0];
 
   const handleCancel = async () => {
@@ -77,13 +77,13 @@ export function SubscriptionCard({ subscription, onCancel, onRenew, className }:
 
             {subscription.cancel_at_period_end && subscription.status === 'active' && (
               <p className="text-xs text-orange-600">
-                در پایان دوره فعلی لغو خواهد شد
+                Will be cancelled at the end of the current period
               </p>
             )}
 
             {subscription.current_period_end && (
               <p className="text-xs text-muted-foreground">
-                پایان دوره: {new Date(subscription.current_period_end).toLocaleDateString('fa-IR')}
+                Period ends: {new Date(subscription.current_period_end).toLocaleDateString('en-US')}
               </p>
             )}
 
@@ -98,7 +98,7 @@ export function SubscriptionCard({ subscription, onCancel, onRenew, className }:
                     disabled={loading !== null}
                   >
                     {loading === 'cancel' ? <Loader2 className="h-3 w-3 animate-spin" /> : <XCircle className="h-3 w-3" />}
-                    لغو اشتراک
+                    Cancel
                   </Button>
                 )}
                 {canRenew && (
@@ -109,7 +109,7 @@ export function SubscriptionCard({ subscription, onCancel, onRenew, className }:
                     disabled={loading !== null}
                   >
                     {loading === 'renew' ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
-                    تمدید اشتراک
+                    Renew
                   </Button>
                 )}
               </div>

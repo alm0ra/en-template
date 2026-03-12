@@ -29,7 +29,7 @@ export function CategoryList({
         size="sm"
         onClick={() => onChange?.(undefined)}
       >
-        همه
+        All
       </Button>
       {categories.map((cat) => (
         <Button

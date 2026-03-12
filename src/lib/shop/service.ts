@@ -1,5 +1,5 @@
 // Shop Service Layer
-// API calls to shop edge function — follows payment/service.ts pattern
+// API calls to shop edge function -- follows payment/service.ts pattern
 // Supports dual-mode: Guest + Authenticated users
 
 import type {
@@ -50,41 +50,41 @@ function normalizeProduct(product: ApiProduct): Product {
   };
 }
 
-// Map backend error messages to user-friendly Farsi
+// Map backend error messages to user-friendly English
 const SHOP_ERROR_MAP: Record<string, string> = {
-  'Shop is not enabled for this project': 'فروشگاه برای این پروژه فعال نیست. لطفاً از بخش مدیریت، فروشگاه را فعال کنید',
-  'Payment integration not enabled': 'درگاه پرداخت فعال نیست. لطفاً از بخش تنظیمات، درگاه پرداخت را پیکربندی کنید',
-  'Gateway configuration missing': 'تنظیمات درگاه پرداخت ناقص است. لطفاً از بخش تنظیمات، درگاه پرداخت را پیکربندی کنید',
-  'Order not found or already processed': 'سفارش یافت نشد یا قبلاً پردازش شده',
-  'Order not found': 'سفارش یافت نشد',
-  'Product not found': 'محصول یافت نشد',
-  'Product is not active': 'این محصول در حال حاضر فعال نیست',
-  'Insufficient stock': 'موجودی کافی نیست',
-  'Cart is empty': 'سبد خرید خالی است',
-  'Authentication required': 'لطفاً ابتدا وارد حساب کاربری شوید',
-  'Invalid project_id format': 'شناسه پروژه نامعتبر است',
-  'Each item needs product_id and quantity': 'هر آیتم باید شامل شناسه محصول و تعداد باشد',
-  'order_id and integration_id are required': 'لطفاً درگاه پرداخت را انتخاب کنید',
-  'Payment verification failed': 'تأیید پرداخت ناموفق بود. لطفاً با پشتیبانی تماس بگیرید',
-  'Coupon not found': 'کد تخفیف یافت نشد',
-  'Coupon has expired': 'کد تخفیف منقضی شده',
-  'Coupon usage limit reached': 'کد تخفیف به حداکثر استفاده رسیده',
-  'Coupon is not yet active': 'کد تخفیف هنوز فعال نشده',
-  'No available spots': 'ظرفیت این زمان تکمیل شده',
-  'Slot not found': 'زمان انتخابی یافت نشد',
-  'Order has expired': 'مهلت پرداخت این سفارش به پایان رسیده. لطفاً سفارش جدید ثبت کنید',
-  'Subscription product is not available': 'محصول اشتراکی دیگر در دسترس نیست',
-  'Request failed': 'خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید',
+  'Shop is not enabled for this project': 'Shop is not enabled for this project. Please enable it in the admin panel',
+  'Payment integration not enabled': 'Payment gateway is not enabled. Please configure a payment gateway in settings',
+  'Gateway configuration missing': 'Payment gateway configuration is incomplete. Please configure it in settings',
+  'Order not found or already processed': 'Order not found or already processed',
+  'Order not found': 'Order not found',
+  'Product not found': 'Product not found',
+  'Product is not active': 'This product is currently unavailable',
+  'Insufficient stock': 'Insufficient stock',
+  'Cart is empty': 'Cart is empty',
+  'Authentication required': 'Please sign in to continue',
+  'Invalid project_id format': 'Invalid project ID',
+  'Each item needs product_id and quantity': 'Each item must include a product ID and quantity',
+  'order_id and integration_id are required': 'Please select a payment gateway',
+  'Payment verification failed': 'Payment verification failed. Please contact support',
+  'Coupon not found': 'Coupon not found',
+  'Coupon has expired': 'Coupon has expired',
+  'Coupon usage limit reached': 'Coupon usage limit reached',
+  'Coupon is not yet active': 'Coupon is not yet active',
+  'No available spots': 'No available spots for this time',
+  'Slot not found': 'Selected time slot not found',
+  'Order has expired': 'This order has expired. Please create a new order',
+  'Subscription product is not available': 'Subscription product is no longer available',
+  'Request failed': 'Server communication error. Please try again',
 };
 
 function translateShopError(msg: string): string {
   if (SHOP_ERROR_MAP[msg]) return SHOP_ERROR_MAP[msg];
   if (msg.includes('not enabled') || msg.includes('not configured'))
-    return 'این سرویس فعال نیست. لطفاً از بخش مدیریت، آن را فعال کنید';
+    return 'This service is not enabled. Please enable it in the admin panel';
   if (msg.includes('Rate limit') || msg.includes('Too many'))
-    return 'تعداد درخواست‌ها زیاد شد. لطفاً کمی صبر کنید';
+    return 'Too many requests. Please wait a moment and try again';
   if (msg.includes('not found'))
-    return 'مورد درخواستی یافت نشد';
+    return 'The requested item was not found';
   return msg;
 }
 
@@ -460,7 +460,7 @@ export interface DigitalFulfillmentWithToken extends Fulfillment {
 export async function getMyDigitalFulfillments(
   authToken?: string
 ): Promise<DigitalFulfillmentWithToken[]> {
-  // No standalone endpoint — aggregate digital fulfillments from user's orders
+  // No standalone endpoint -- aggregate digital fulfillments from user's orders
   const { orders } = await getMyOrders({ limit: 50 }, authToken);
   const paidOrders = orders.filter((o) => o.status === 'paid' || o.status === 'delivered' || o.status === 'fulfilled' || o.status === 'completed');
   const all: DigitalFulfillmentWithToken[] = [];

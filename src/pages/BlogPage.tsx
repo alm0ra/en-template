@@ -34,8 +34,8 @@ export default function BlogPage() {
 
   const breadcrumbItems = useMemo(() => {
     const items: Array<{ label: string; href?: string }> = [
-      { label: 'خانه', href: '/' },
-      { label: 'بلاگ', href: '/blog' },
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog' },
     ];
     if (category) items.push({ label: category });
     if (tag) items.push({ label: `# ${tag}` });
@@ -43,9 +43,9 @@ export default function BlogPage() {
   }, [category, tag]);
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <title>بلاگ</title>
-      <meta name="description" content="آخرین مطالب و مقالات" />
+    <div className="min-h-screen bg-background" dir="ltr">
+      <title>Blog</title>
+      <meta name="description" content="Latest articles and posts" />
 
       <BlogHeader showSearch onSearch={setSearch} searchValue={search} />
 
@@ -55,7 +55,7 @@ export default function BlogPage() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar - desktop */}
           <aside className="hidden lg:block w-56 flex-shrink-0 space-y-4">
-            <h2 className="font-bold text-sm text-muted-foreground">دسته‌بندی‌ها</h2>
+            <h2 className="font-bold text-sm text-muted-foreground">Categories</h2>
             <CategoryList
               categories={categories}
               selected={category}

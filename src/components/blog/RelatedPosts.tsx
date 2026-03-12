@@ -31,7 +31,7 @@ export function RelatedPosts({ slug, className }: RelatedPostsProps) {
 
   return (
     <div className={cn('space-y-4', className)}>
-      <h3 className="font-bold text-lg">مطالب مرتبط</h3>
+      <h3 className="font-bold text-lg">Related Posts</h3>
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => (

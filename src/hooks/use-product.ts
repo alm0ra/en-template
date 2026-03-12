@@ -34,7 +34,7 @@ export function useProduct(slug: string | undefined) {
           setResult({
             slug,
             product: null,
-            error: err instanceof Error ? err.message : 'خطا در بارگذاری محصول',
+            error: err instanceof Error ? err.message : 'Failed to load product',
           });
         }
       });

@@ -85,7 +85,7 @@ export function getCartTotal(): { count: number; total: number; currency: string
   const items = read();
   let total = 0;
   let count = 0;
-  let currency = 'IRR';
+  let currency = 'USD';
 
   for (const item of items) {
     // Use SKU price if available

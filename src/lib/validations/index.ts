@@ -1,31 +1,31 @@
 import { z } from "zod";
-import { validateIranianMobile, validateBankCard } from "@/lib/persian";
+import { validateBankCard } from "@/lib/persian";
 
 // ============================================
 // Field Schemas
 // ============================================
 
-export const emailSchema = z.email("ایمیل معتبر وارد کنید");
+export const emailSchema = z.email("Please enter a valid email address");
 
-export const persianMobileSchema = z
+export const phoneSchema = z
   .string()
-  .min(1, "شماره موبایل الزامی است")
-  .refine(validateIranianMobile, "شماره موبایل معتبر نیست");
+  .min(1, "Phone number is required")
+  .regex(/^\+?[\d\s\-()]{7,15}$/, "Please enter a valid phone number");
 
 export const bankCardSchema = z
   .string()
-  .min(1, "شماره کارت الزامی است")
-  .refine(validateBankCard, "شماره کارت معتبر نیست");
+  .min(1, "Card number is required")
+  .refine(validateBankCard, "Please enter a valid card number");
 
 export const passwordSchema = z
   .string()
-  .min(8, "رمز عبور باید حداقل ۸ کاراکتر باشد")
-  .max(100, "رمز عبور بیش از حد طولانی است");
+  .min(8, "Password must be at least 8 characters")
+  .max(100, "Password is too long");
 
 export const nameSchema = z
   .string()
-  .min(2, "نام باید حداقل ۲ کاراکتر باشد")
-  .max(50, "نام بیش از حد طولانی است");
+  .min(2, "Name must be at least 2 characters")
+  .max(50, "Name is too long");
 
 // ============================================
 // Form Schemas
@@ -42,10 +42,10 @@ export const signupSchema = z
     name: nameSchema,
     email: emailSchema,
     password: passwordSchema,
-    confirmPassword: z.string().min(1, "تکرار رمز عبور الزامی است"),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "رمز عبور و تکرار آن یکسان نیستند",
+    message: "Passwords do not match",
     path: ["confirmPassword"],
   });
 export type SignupFormData = z.infer<typeof signupSchema>;
@@ -55,11 +55,11 @@ export const contactSchema = z.object({
   email: emailSchema,
   subject: z
     .string()
-    .min(3, "موضوع باید حداقل ۳ کاراکتر باشد")
-    .max(100, "موضوع بیش از حد طولانی است"),
+    .min(3, "Subject must be at least 3 characters")
+    .max(100, "Subject is too long"),
   message: z
     .string()
-    .min(10, "پیام باید حداقل ۱۰ کاراکتر باشد")
-    .max(1000, "پیام بیش از حد طولانی است"),
+    .min(10, "Message must be at least 10 characters")
+    .max(1000, "Message is too long"),
 });
 export type ContactFormData = z.infer<typeof contactSchema>;

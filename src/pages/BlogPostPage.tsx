@@ -2,7 +2,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { BlogHeader } from '@/components/blog/BlogHeader';
 import { Breadcrumb } from '@/components/blog/Breadcrumb';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
@@ -24,8 +24,8 @@ export default function BlogPostPage() {
   const { headings, activeId } = useTableOfContents(processedContent);
 
   const breadcrumbItems = [
-    { label: 'خانه', href: '/' },
-    { label: 'بلاگ', href: '/blog' },
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog' },
     ...(post?.category ? [{ label: post.category, href: `/blog?category=${encodeURIComponent(post.category)}` }] : []),
     ...(post ? [{ label: post.title }] : []),
   ];
@@ -47,7 +47,7 @@ export default function BlogPostPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-background" dir="ltr">
       <ReadingProgress />
 
       {post && (
@@ -82,13 +82,13 @@ export default function BlogPostPage() {
             className="gap-1.5"
             onClick={() => navigate('/blog')}
           >
-            <ArrowRight className="h-4 w-4" />
-            بازگشت به بلاگ
+            <ArrowLeft className="h-4 w-4" />
+            Back to Blog
           </Button>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]" dir="ltr">
-          <div className="min-w-0 space-y-8" dir="rtl">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="min-w-0 space-y-8">
             <PostDetail slug={slug} />
 
             {post && (
@@ -103,13 +103,13 @@ export default function BlogPostPage() {
           </div>
 
           {post && (
-            <aside className="hidden lg:block" dir="rtl">
+            <aside className="hidden lg:block">
               <div className="sticky top-20 space-y-3">
                 {headings.length > 0 ? (
                   <TableOfContents headings={headings} activeId={activeId} />
                 ) : (
                   <div className="rounded-lg border bg-card p-4 text-sm text-muted-foreground">
-                    برای نمایش فهرست مطالب، در محتوای بلاگ از هدینگ‌های `h2` تا `h4` استفاده کنید.
+                    To display a table of contents, use `h2` through `h4` headings in the blog content.
                   </div>
                 )}
               </div>

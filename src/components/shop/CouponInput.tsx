@@ -32,8 +32,8 @@ export function CouponInput({ onApply, className }: CouponInputProps) {
       setTimeout(() => {
         setStatus('idle');
         toast({
-          title: 'کد تخفیف',
-          description: 'این قابلیت به زودی فعال می‌شود',
+          title: 'Coupon Code',
+          description: 'This feature will be available soon',
         });
       }, 500);
     }
@@ -42,13 +42,12 @@ export function CouponInput({ onApply, className }: CouponInputProps) {
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <div className="relative flex-1">
-        <Tag className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="کد تخفیف"
+          placeholder="Coupon code"
           value={code}
           onChange={(e) => { setCode(e.target.value); setStatus('idle'); }}
-          className="pr-10"
-          dir="ltr"
+          className="pl-10"
         />
       </div>
       <Button
@@ -61,7 +60,7 @@ export function CouponInput({ onApply, className }: CouponInputProps) {
         {status === 'loading' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         {status === 'success' && <Check className="h-3.5 w-3.5 text-green-600" />}
         {status === 'error' && <X className="h-3.5 w-3.5 text-destructive" />}
-        اعمال
+        Apply
       </Button>
     </div>
   );

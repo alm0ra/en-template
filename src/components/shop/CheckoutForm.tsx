@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Loader2, CreditCard } from 'lucide-react';
-import { cn, toEnDigits } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { useCart } from '@/hooks/use-cart';
 import { useCheckout } from '@/hooks/use-checkout';
 import { PriceTag } from './PriceTag';
@@ -81,7 +81,7 @@ export function CheckoutForm({
   if (items.length === 0 && !createdOrder) {
     return (
       <div className={cn('text-center py-12 text-muted-foreground', className)}>
-        سبد خرید شما خالی است
+        Your cart is empty
       </div>
     );
   }
@@ -109,7 +109,7 @@ export function CheckoutForm({
       {/* Order Summary */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">خلاصه سفارش</CardTitle>
+          <CardTitle className="text-lg">Order Summary</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {items.map((item) => {
@@ -133,7 +133,7 @@ export function CheckoutForm({
           })}
           <Separator className="my-2" />
           <div className="flex justify-between font-bold">
-            <span>جمع کل</span>
+            <span>Total</span>
             <PriceTag price={total} currency={currency} />
           </div>
         </CardContent>
@@ -145,60 +145,58 @@ export function CheckoutForm({
       {/* Customer Info */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">اطلاعات خریدار</CardTitle>
+          <CardTitle className="text-lg">Customer Information</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name">نام و نام خانوادگی</Label>
+              <Label htmlFor="name">Full Name</Label>
               <Input
                 id="name"
                 value={form.name}
                 onChange={(e) => update('name', e.target.value)}
-                placeholder="علی محمدی"
+                placeholder="John Doe"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">شماره موبایل *</Label>
+              <Label htmlFor="phone">Phone Number *</Label>
               <Input
                 id="phone"
                 type="tel"
                 required
-                dir="ltr"
                 value={form.phone}
-                onChange={(e) => update('phone', toEnDigits(e.target.value))}
-                placeholder="09123456789"
+                onChange={(e) => update('phone', e.target.value)}
+                placeholder="+1 (555) 123-4567"
               />
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">ایمیل</Label>
+            <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
-              dir="ltr"
               value={form.email}
               onChange={(e) => update('email', e.target.value)}
               placeholder="email@example.com"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="address">آدرس</Label>
+            <Label htmlFor="address">Address</Label>
             <Textarea
               id="address"
               value={form.address}
               onChange={(e) => update('address', e.target.value)}
-              placeholder="آدرس پستی"
+              placeholder="Shipping address"
               rows={2}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="notes">توضیحات</Label>
+            <Label htmlFor="notes">Notes</Label>
             <Textarea
               id="notes"
               value={form.notes}
               onChange={(e) => update('notes', e.target.value)}
-              placeholder="توضیحات اضافی (اختیاری)"
+              placeholder="Additional notes (optional)"
               rows={2}
             />
           </div>
@@ -213,12 +211,12 @@ export function CheckoutForm({
         {isLoading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            در حال ثبت سفارش...
+            Placing order...
           </>
         ) : (
           <>
             <CreditCard className="h-4 w-4" />
-            ثبت سفارش و پرداخت
+            Place Order & Pay
           </>
         )}
       </Button>

@@ -10,11 +10,11 @@ import { ArrowUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SORT_OPTIONS = [
-  { value: 'default', label: 'پیش‌فرض' },
-  { value: 'newest', label: 'جدیدترین' },
-  { value: 'price_asc', label: 'ارزان‌ترین' },
-  { value: 'price_desc', label: 'گران‌ترین' },
-  { value: 'name_asc', label: 'نام (الفبا)' },
+  { value: 'default', label: 'Default' },
+  { value: 'newest', label: 'Newest' },
+  { value: 'price_asc', label: 'Price: Low to High' },
+  { value: 'price_desc', label: 'Price: High to Low' },
+  { value: 'name_asc', label: 'Name (A-Z)' },
 ];
 
 interface SortSelectProps {
@@ -26,10 +26,10 @@ interface SortSelectProps {
 export function SortSelect({ value = 'default', onChange, className }: SortSelectProps) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className={cn('w-[150px] h-9 rounded-full text-sm border-0 bg-muted/60', className)}>
+      <SelectTrigger className={cn('w-[180px] h-9 rounded-full text-sm border-0 bg-muted/60', className)}>
         <div className="flex items-center gap-1.5">
           <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
-          <SelectValue placeholder="مرتب‌سازی" />
+          <SelectValue placeholder="Sort by" />
         </div>
       </SelectTrigger>
       <SelectContent>

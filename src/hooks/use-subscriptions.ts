@@ -15,7 +15,7 @@ export function useSubscriptions() {
       const data = await getMySubscriptions();
       setSubscriptions(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت اشتراک‌ها');
+      setError(err instanceof Error ? err.message : 'Failed to fetch subscriptions');
     } finally {
       setIsLoading(false);
     }

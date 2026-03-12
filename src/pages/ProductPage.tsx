@@ -19,7 +19,7 @@ export default function ProductPage() {
   const [cartOpen, setCartOpen] = useState(false);
 
   const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const pageTitle = product?.seo_title || product?.name || 'محصول';
+  const pageTitle = product?.seo_title || product?.name || 'Product';
   const pageDesc = product?.seo_description || product?.description?.slice(0, 160) || '';
 
   const jsonLd = product ? {
@@ -32,7 +32,7 @@ export default function ProductPage() {
     offers: {
       '@type': 'Offer',
       price: product.price,
-      priceCurrency: product.currency || 'IRR',
+      priceCurrency: product.currency || 'USD',
       availability: product.stock > 0
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
@@ -47,14 +47,14 @@ export default function ProductPage() {
   } : null;
 
   const breadcrumbItems = [
-    { label: 'خانه', href: '/' },
-    { label: 'فروشگاه', href: '/shop' },
+    { label: 'Home', href: '/' },
+    { label: 'Shop', href: '/shop' },
     ...(product?.category ? [{ label: product.category }] : []),
     { label: product?.name || '...' },
   ];
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-background" dir="ltr">
       {product && (
         <>
           <title>{pageTitle}</title>
@@ -85,7 +85,7 @@ export default function ProductPage() {
           <Button variant="ghost" size="sm" className="gap-2 relative shrink-0" onClick={() => setCartOpen(true)}>
             <ShoppingCart className="h-4 w-4" />
             {count > 0 && (
-              <span className="absolute -top-1 -left-1 bg-foreground text-background text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 bg-foreground text-background text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
                 {count}
               </span>
             )}

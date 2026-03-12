@@ -5,13 +5,13 @@ import { cn } from '@/lib/utils';
 import type { ProductKind } from '@/lib/shop/types';
 
 const TYPE_CONFIG: Record<string, { label: string; icon: React.ElementType }> = {
-  physical: { label: 'فیزیکی', icon: Package },
-  digital: { label: 'دیجیتال', icon: Download },
-  license_key: { label: 'لایسنس', icon: Key },
-  booking: { label: 'رزرو', icon: Calendar },
-  course: { label: 'دوره آموزشی', icon: GraduationCap },
-  subscription: { label: 'اشتراک', icon: RefreshCw },
-  manual: { label: 'سفارشی', icon: Wrench },
+  physical: { label: 'Physical', icon: Package },
+  digital: { label: 'Digital', icon: Download },
+  license_key: { label: 'License', icon: Key },
+  booking: { label: 'Booking', icon: Calendar },
+  course: { label: 'Course', icon: GraduationCap },
+  subscription: { label: 'Subscription', icon: RefreshCw },
+  manual: { label: 'Custom', icon: Wrench },
 };
 
 interface ProductTypeBadgeProps {

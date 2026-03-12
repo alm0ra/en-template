@@ -10,7 +10,7 @@ import {
   XCircle,
   Clock,
   RefreshCw,
-  ArrowLeft,
+  ArrowRight,
   Loader2,
   Copy,
   Check,
@@ -24,14 +24,14 @@ import type { PaymentStatusProps } from '@/lib/payment/types';
 import { cn } from '@/lib/utils';
 
 const defaultMessages = {
-  loading: 'در حال بارگذاری...',
-  verifying: 'در حال تایید پرداخت',
-  paid: 'پرداخت موفق',
-  failed: 'پرداخت ناموفق',
-  expired: 'منقضی شده',
-  pending: 'در انتظار پرداخت',
-  processing: 'در حال پردازش',
-  refunded: 'بازگشت وجه',
+  loading: 'Loading...',
+  verifying: 'Verifying payment',
+  paid: 'Payment Successful',
+  failed: 'Payment Failed',
+  expired: 'Expired',
+  pending: 'Awaiting Payment',
+  processing: 'Processing',
+  refunded: 'Refunded',
 };
 
 const statusConfig = {
@@ -113,7 +113,7 @@ export function PaymentStatus({
   status,
   refNumber,
   amount,
-  currency = 'IRR',
+  currency = 'USD',
   cardNumber,
   onRetry,
   onSuccess,
@@ -179,7 +179,7 @@ export function PaymentStatus({
 
             {/* Animated dots */}
             <div className="flex items-center justify-center gap-1.5 mt-4">
-              <span className="text-muted-foreground">در حال بررسی تراکنش</span>
+              <span className="text-muted-foreground">Verifying transaction</span>
               <span className="flex gap-1">
                 <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
                 <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
@@ -196,7 +196,7 @@ export function PaymentStatus({
 
             {/* Security note */}
             <p className="text-xs text-muted-foreground text-center mt-6">
-              لطفا این صفحه را نبندید
+              Please do not close this page
             </p>
           </div>
         </Card>
@@ -249,8 +249,8 @@ export function PaymentStatus({
             'text-sm text-muted-foreground text-center mt-2 transition-all duration-500 delay-150',
             showContent ? 'opacity-100' : 'opacity-0'
           )}>
-            {isSuccess && 'تراکنش شما با موفقیت انجام شد'}
-            {isFailed && 'متاسفانه تراکنش انجام نشد'}
+            {isSuccess && 'Your transaction was completed successfully'}
+            {isFailed && 'Unfortunately the transaction could not be completed'}
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export function PaymentStatus({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <CreditCard className="h-4 w-4" />
-                    <span className="text-sm">مبلغ پرداختی</span>
+                    <span className="text-sm">Amount Paid</span>
                   </div>
                   <span className="text-lg font-bold text-foreground">
                     {formatAmount(amount, currency)}
@@ -281,7 +281,7 @@ export function PaymentStatus({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Receipt className="h-4 w-4" />
-                    <span className="text-sm">شماره پیگیری</span>
+                    <span className="text-sm">Reference Number</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <code className="flex-1 bg-muted/50 px-4 py-3 rounded-lg font-mono text-base text-center tracking-wider">
@@ -308,8 +308,8 @@ export function PaymentStatus({
                 <>
                   <Separator />
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">شماره کارت</span>
-                    <span className="font-mono text-sm" dir="ltr">{cardNumber}</span>
+                    <span className="text-sm text-muted-foreground">Card Number</span>
+                    <span className="font-mono text-sm">{cardNumber}</span>
                   </div>
                 </>
               )}
@@ -320,10 +320,10 @@ export function PaymentStatus({
           {isFailed && (
             <div className="bg-background/60 backdrop-blur rounded-xl p-4 text-center space-y-2">
               <p className="text-muted-foreground text-sm">
-                در صورت کسر مبلغ از حساب شما، طی ۷۲ ساعت به حساب شما بازگردانده می‌شود.
+                If your account was charged, the amount will be refunded within 72 hours.
               </p>
               <p className="text-xs text-muted-foreground/70">
-                در صورت نیاز با پشتیبانی تماس بگیرید
+                Please contact support if you need assistance
               </p>
             </div>
           )}
@@ -336,8 +336,8 @@ export function PaymentStatus({
           {/* Success Button */}
           {isSuccess && onSuccess && (
             <Button onClick={onSuccess} className="w-full h-12 gap-2 text-base">
-              ادامه
-              <ArrowLeft className="h-5 w-5" />
+              Continue
+              <ArrowRight className="h-5 w-5" />
             </Button>
           )}
 
@@ -345,14 +345,14 @@ export function PaymentStatus({
           {isFailed && onRetry && (
             <Button onClick={onRetry} variant="outline" className="w-full h-12 gap-2 text-base">
               <RefreshCw className="h-5 w-5" />
-              تلاش مجدد
+              Try Again
             </Button>
           )}
 
           {/* Home Link for failed */}
           {isFailed && (
             <Button variant="ghost" className="w-full text-muted-foreground" asChild>
-              <a href="/">بازگشت به صفحه اصلی</a>
+              <a href="/">Return to Home</a>
             </Button>
           )}
         </CardFooter>
@@ -365,7 +365,7 @@ export function PaymentStatus({
           showContent ? 'opacity-100' : 'opacity-0'
         )}>
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <span>تراکنش امن با رمزنگاری SSL</span>
+          <span>Secure transaction with SSL encryption</span>
         </div>
       )}
     </div>

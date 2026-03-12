@@ -1,98 +1,77 @@
-import { format, formatDistanceToNow } from "date-fns-jalali";
-import { faIR } from "date-fns-jalali/locale/fa-IR";
-
-// ============================================
-// Digit Conversion
-// ============================================
-
-const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-
-export function toPersianDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (d) => persianDigits[parseInt(d)]);
-}
-
-export function toEnglishDigits(value: string): string {
-  return value
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-}
+import { format, formatDistanceToNow } from "date-fns";
 
 // ============================================
 // Number Formatting
 // ============================================
 
-export function formatPersianNumber(num: number): string {
-  return toPersianDigits(num.toLocaleString("en-US"));
+export function formatNumber(num: number): string {
+  return num.toLocaleString("en-US");
 }
 
-// Backward-compatible alias used by some generated components
-export const toPersianNumber = formatPersianNumber;
+// Backward-compatible aliases
+export const toPersianDigits = (value: string | number): string => String(value);
+export const toEnglishDigits = (value: string): string => value;
+export const formatPersianNumber = formatNumber;
+export const toPersianNumber = formatNumber;
 
 // ============================================
-// Date Formatting (Jalali)
+// Date Formatting
 // ============================================
 
 export function formatPersianDate(date: Date | number): string {
-  return toPersianDigits(format(date, "d MMMM yyyy", { locale: faIR }));
+  return format(date, "MMMM d, yyyy");
 }
 
 export function formatPersianDateTime(date: Date | number): string {
-  return toPersianDigits(
-    format(date, "d MMMM yyyy، ساعت HH:mm", { locale: faIR })
-  );
+  return format(date, "MMMM d, yyyy 'at' HH:mm");
 }
 
 export function formatRelativeTime(date: Date | number): string {
-  return toPersianDigits(
-    formatDistanceToNow(date, { addSuffix: true, locale: faIR })
-  );
+  return formatDistanceToNow(date, { addSuffix: true });
 }
 
 // ============================================
 // Phone Number
 // ============================================
 
-const IRANIAN_MOBILE_REGEX = /^(\+98|0098|98|0)?9\d{9}$/;
+const PHONE_REGEX = /^\+?[\d\s\-()]{7,15}$/;
 
 export function validateIranianMobile(phone: string): boolean {
-  const cleaned = toEnglishDigits(phone).replace(/[\s\-()]/g, "");
-  return IRANIAN_MOBILE_REGEX.test(cleaned);
+  const cleaned = phone.replace(/[\s\-()]/g, "");
+  return PHONE_REGEX.test(cleaned);
 }
 
 export function formatIranianMobile(phone: string): string {
-  const cleaned = toEnglishDigits(phone).replace(/[\s\-()]/g, "");
-  const match = cleaned.match(/^(?:\+98|0098|98|0)?(9\d{9})$/);
-  if (!match) return phone;
-  const digits = match[1];
-  return toPersianDigits(
-    `0${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
-  );
+  const cleaned = phone.replace(/[\s\-()]/g, "");
+  return cleaned;
 }
 
 // ============================================
-// Bank Card Number
+// Card Number (generic)
 // ============================================
 
 export function validateBankCard(card: string): boolean {
-  const cleaned = toEnglishDigits(card).replace(/[\s-]/g, "");
-  if (!/^\d{16}$/.test(cleaned)) return false;
+  const cleaned = card.replace(/[\s-]/g, "");
+  if (!/^\d{13,19}$/.test(cleaned)) return false;
 
   // Luhn algorithm
   let sum = 0;
-  for (let i = 0; i < 16; i++) {
+  let isEven = false;
+  for (let i = cleaned.length - 1; i >= 0; i--) {
     let digit = parseInt(cleaned[i]);
-    if (i % 2 === 0) {
+    if (isEven) {
       digit *= 2;
       if (digit > 9) digit -= 9;
     }
     sum += digit;
+    isEven = !isEven;
   }
   return sum % 10 === 0;
 }
 
 export function formatBankCard(card: string): string {
-  const cleaned = toEnglishDigits(card).replace(/[\s-]/g, "");
+  const cleaned = card.replace(/[\s-]/g, "");
   const groups = cleaned.match(/.{1,4}/g);
   if (!groups) return card;
-  return toPersianDigits(groups.join(" "));
+  return groups.join(" ");
 }

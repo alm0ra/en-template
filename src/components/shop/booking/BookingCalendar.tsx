@@ -1,7 +1,7 @@
 // BookingCalendar - date picker for selecting booking date
 import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BookingCalendarProps {
@@ -10,10 +10,10 @@ interface BookingCalendarProps {
   className?: string;
 }
 
-const FA_WEEKDAYS = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
-const FA_MONTHS = [
-  'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
-  'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند',
+const EN_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EN_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 function toISODate(d: Date): string {
@@ -28,7 +28,7 @@ export function BookingCalendar({ selectedDate, onDateSelect, className }: Booki
 
   const days = useMemo(() => {
     const first = new Date(viewYear, viewMonth, 1);
-    const startDay = (first.getDay() + 1) % 7; // Adjust to Saturday start
+    const startDay = first.getDay(); // Sunday = 0
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const cells: (Date | null)[] = [];
 
@@ -38,17 +38,7 @@ export function BookingCalendar({ selectedDate, onDateSelect, className }: Booki
     return cells;
   }, [viewMonth, viewYear]);
 
-  const monthLabel = useMemo(() => {
-    try {
-      const d = new Date(viewYear, viewMonth, 15);
-      const parts = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long' }).formatToParts(d);
-      const month = parts.find(p => p.type === 'month')?.value || '';
-      const year = parts.find(p => p.type === 'year')?.value || '';
-      return `${month} ${year}`;
-    } catch {
-      return `${FA_MONTHS[viewMonth]} ${viewYear}`;
-    }
-  }, [viewMonth, viewYear]);
+  const monthLabel = `${EN_MONTHS[viewMonth]} ${viewYear}`;
 
   const prevMonth = () => {
     if (viewMonth === 0) { setViewMonth(11); setViewYear(viewYear - 1); }
@@ -64,18 +54,18 @@ export function BookingCalendar({ selectedDate, onDateSelect, className }: Booki
     <div className={cn('space-y-3', className)}>
       {/* Header */}
       <div className="flex items-center justify-between">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={nextMonth}>
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={prevMonth}>
           <ChevronLeft className="h-4 w-4" />
         </Button>
         <span className="text-sm font-medium">{monthLabel}</span>
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={prevMonth}>
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={nextMonth}>
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
 
       {/* Weekday headers */}
       <div className="grid grid-cols-7 gap-1 text-center">
-        {FA_WEEKDAYS.map((d) => (
+        {EN_WEEKDAYS.map((d) => (
           <span key={d} className="text-[11px] text-muted-foreground py-1">{d}</span>
         ))}
       </div>
@@ -102,7 +92,7 @@ export function BookingCalendar({ selectedDate, onDateSelect, className }: Booki
                 isToday && !isSelected && 'ring-1 ring-foreground/20'
               )}
             >
-              {day.getDate().toLocaleString('fa-IR')}
+              {day.getDate()}
             </button>
           );
         })}

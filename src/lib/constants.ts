@@ -1,4 +1,4 @@
-export const APP_NAME = "نوقطه";
+export const APP_NAME = "Fardino";
 export const APP_VERSION = "2.0.0";
 
 export const BREAKPOINTS = {

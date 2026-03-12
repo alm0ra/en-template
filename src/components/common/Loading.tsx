@@ -40,7 +40,7 @@ interface FullPageLoadingProps {
 }
 
 export function FullPageLoading({
-  message = "در حال بارگذاری...",
+  message = "Loading...",
 }: FullPageLoadingProps) {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4">

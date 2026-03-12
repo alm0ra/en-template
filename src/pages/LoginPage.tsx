@@ -44,15 +44,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4" dir="rtl">
-      <title>ورود به حساب</title>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4" dir="ltr">
+      <title>Sign In</title>
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <CardTitle>{step === 'phone' ? 'ورود به حساب' : 'کد تأیید'}</CardTitle>
+          <CardTitle>{step === 'phone' ? 'Sign In' : 'Verification Code'}</CardTitle>
           <CardDescription>
             {step === 'phone'
-              ? 'شماره موبایل خود را وارد کنید'
-              : `کد ارسال شده به ${phone} را وارد کنید`}
+              ? 'Enter your phone number'
+              : `Enter the code sent to ${phone}`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -60,8 +60,7 @@ export default function LoginPage() {
             <form onSubmit={handleSendOtp} className="space-y-4">
               <Input
                 type="tel"
-                dir="ltr"
-                placeholder="09123456789"
+                placeholder="+1 234 567 8900"
                 value={phone}
                 onChange={(e) => setPhone(toEnDigits(e.target.value))}
                 className="text-center text-lg tracking-wider"
@@ -69,17 +68,16 @@ export default function LoginPage() {
               />
               {error && <p className="text-sm text-destructive text-center">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading || !phone.trim()}>
-                {isLoading && <Loader2 className="h-4 w-4 animate-spin ml-2" />}
-                ارسال کد تأیید
+                {isLoading && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                Send Verification Code
               </Button>
             </form>
           ) : (
             <form onSubmit={handleVerify} className="space-y-4">
               <Input
                 type="text"
-                dir="ltr"
                 inputMode="numeric"
-                placeholder="کد ۶ رقمی"
+                placeholder="6-digit code"
                 value={code}
                 onChange={(e) => setCode(toEnDigits(e.target.value).replace(/\D/g, '').slice(0, 6))}
                 className="text-center text-2xl tracking-[0.5em] font-mono"
@@ -88,15 +86,15 @@ export default function LoginPage() {
               />
               {error && <p className="text-sm text-destructive text-center">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading || code.length !== 6}>
-                {isLoading && <Loader2 className="h-4 w-4 animate-spin ml-2" />}
-                تأیید و ورود
+                {isLoading && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                Verify & Sign In
               </Button>
               <button
                 type="button"
                 onClick={() => { setStep('phone'); setCode(''); }}
                 className="w-full text-sm text-muted-foreground hover:text-foreground text-center"
               >
-                تغییر شماره موبایل
+                Change phone number
               </button>
             </form>
           )}
@@ -106,7 +104,7 @@ export default function LoginPage() {
               onClick={() => navigate('/shop')}
               className="text-xs text-muted-foreground hover:text-foreground"
             >
-              بازگشت به فروشگاه
+              Back to shop
             </button>
           </div>
         </CardContent>

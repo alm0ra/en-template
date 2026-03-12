@@ -19,7 +19,7 @@ interface CommentSectionProps {
 }
 
 function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString('fa-IR', {
+  return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -58,7 +58,7 @@ function CommentItem({
               onClick={() => onReply(comment.id)}
             >
               <Reply className="h-3 w-3" />
-              پاسخ
+              Reply
             </Button>
           </div>
         </div>
@@ -119,12 +119,12 @@ export function CommentSection({ postId, comments = [], userName, className }: C
     setIsSubmitting(true);
     setError(null);
     try {
-      await submitComment(postId, authorName || 'ناشناس', content, replyTo || undefined);
+      await submitComment(postId, authorName || 'Anonymous', content, replyTo || undefined);
       setSubmitted(true);
       setContent('');
       setReplyTo(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در ارسال نظر');
+      setError(err instanceof Error ? err.message : 'Failed to submit comment');
     } finally {
       setIsSubmitting(false);
     }
@@ -137,7 +137,7 @@ export function CommentSection({ postId, comments = [], userName, className }: C
         <div className="space-y-4">
           <h3 className="font-bold text-lg flex items-center gap-2">
             <MessageCircle className="h-5 w-5" />
-            نظرات ({comments.length})
+            Comments ({comments.length})
           </h3>
           {topLevel.map((comment) => (
             <CommentItem
@@ -156,21 +156,21 @@ export function CommentSection({ postId, comments = [], userName, className }: C
       <Card id="comment-form">
         <CardHeader>
           <CardTitle className="text-lg">
-            {replyTo ? 'ارسال پاسخ' : 'ارسال نظر'}
+            {replyTo ? 'Submit Reply' : 'Submit Comment'}
           </CardTitle>
         </CardHeader>
         <CardContent>
           {replyTo && (
             <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
               <Reply className="h-4 w-4" />
-              <span>در حال پاسخ به نظر</span>
+              <span>Replying to comment</span>
               <Button
                 variant="ghost"
                 size="sm"
                 className="h-6 px-2 text-xs"
                 onClick={() => setReplyTo(null)}
               >
-                لغو
+                Cancel
               </Button>
             </div>
           )}
@@ -178,31 +178,31 @@ export function CommentSection({ postId, comments = [], userName, className }: C
           {submitted ? (
             <div className="flex items-center gap-2 text-green-700 py-4">
               <CheckCircle2 className="h-5 w-5" />
-              <span>نظر شما ثبت شد و پس از تایید نمایش داده می‌شود.</span>
+              <span>Your comment has been submitted and will be displayed after approval.</span>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="author">نام</Label>
+                <Label htmlFor="author">Name</Label>
                 <div className="relative">
                   <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="author"
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
-                    placeholder={userName || 'نام شما (اختیاری)'}
+                    placeholder={userName || 'Your name (optional)'}
                     className="pr-9"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="comment">نظر *</Label>
+                <Label htmlFor="comment">Comment *</Label>
                 <Textarea
                   id="comment"
                   required
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="نظر خود را بنویسید..."
+                  placeholder="Write your comment..."
                   rows={4}
                 />
               </div>
@@ -213,7 +213,7 @@ export function CommentSection({ postId, comments = [], userName, className }: C
                 ) : (
                   <MessageCircle className="h-4 w-4" />
                 )}
-                {replyTo ? 'ارسال پاسخ' : 'ارسال نظر'}
+                {replyTo ? 'Submit Reply' : 'Submit Comment'}
               </Button>
             </form>
           )}

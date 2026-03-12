@@ -5,12 +5,12 @@ import { cn } from '@/lib/utils';
 import type { Fulfillment, FulfillmentStatus as FStatus, FulfillmentType } from '@/lib/shop/types';
 
 const STATUS_MAP: Record<FStatus, { label: string; color: string; icon: React.ElementType }> = {
-  pending: { label: 'در انتظار', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-  processing: { label: 'در حال پردازش', color: 'bg-blue-100 text-blue-800', icon: Package },
-  fulfilled: { label: 'تکمیل شده', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
-  failed: { label: 'ناموفق', color: 'bg-red-100 text-red-800', icon: XCircle },
-  expired: { label: 'منقضی', color: 'bg-orange-100 text-orange-800', icon: AlertCircle },
-  cancelled: { label: 'لغو شده', color: 'bg-gray-100 text-gray-800', icon: XCircle },
+  pending: { label: 'Pending', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
+  processing: { label: 'Processing', color: 'bg-blue-100 text-blue-800', icon: Package },
+  fulfilled: { label: 'Fulfilled', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
+  failed: { label: 'Failed', color: 'bg-red-100 text-red-800', icon: XCircle },
+  expired: { label: 'Expired', color: 'bg-orange-100 text-orange-800', icon: AlertCircle },
+  cancelled: { label: 'Cancelled', color: 'bg-gray-100 text-gray-800', icon: XCircle },
 };
 
 const TYPE_ICONS: Record<FulfillmentType, React.ElementType> = {
@@ -40,7 +40,7 @@ export function FulfillmentStatusDisplay({ fulfillment, className }: Fulfillment
       <TypeIcon className="h-5 w-5 text-muted-foreground shrink-0" />
       <div className="flex-1 min-w-0">
         {fulfillment.fulfillment_type === 'shipping' && delivery?.tracking_number && (
-          <p className="text-xs text-muted-foreground" dir="ltr">
+          <p className="text-xs text-muted-foreground">
             {delivery.carrier && `${delivery.carrier}: `}
             {delivery.tracking_url ? (
               <a href={delivery.tracking_url} target="_blank" rel="noopener noreferrer" className="underline">
@@ -51,7 +51,7 @@ export function FulfillmentStatusDisplay({ fulfillment, className }: Fulfillment
         )}
       </div>
       <Badge className={cn('shrink-0 text-[11px]', status.color)}>
-        <status.icon className="h-3 w-3 ml-1" />
+        <status.icon className="h-3 w-3 mr-1" />
         {status.label}
       </Badge>
     </div>

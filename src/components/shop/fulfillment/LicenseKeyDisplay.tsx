@@ -11,8 +11,8 @@ interface LicenseKeyDisplayProps {
 }
 
 function maskKey(key: string): string {
-  if (key.length <= 8) return '••••••••';
-  return key.slice(0, 4) + '•'.repeat(Math.min(key.length - 8, 16)) + key.slice(-4);
+  if (key.length <= 8) return '--------';
+  return key.slice(0, 4) + '-'.repeat(Math.min(key.length - 8, 16)) + key.slice(-4);
 }
 
 export function LicenseKeyDisplay({ licenseKey, productName, className }: LicenseKeyDisplayProps) {
@@ -43,7 +43,7 @@ export function LicenseKeyDisplay({ licenseKey, productName, className }: Licens
         </div>
       )}
       <div className="flex items-center gap-2">
-        <code className="flex-1 text-sm font-mono bg-background px-3 py-2 rounded-lg border select-all" dir="ltr">
+        <code className="flex-1 text-sm font-mono bg-background px-3 py-2 rounded-lg border select-all">
           {visible ? licenseKey : maskKey(licenseKey)}
         </code>
         <Button
@@ -51,7 +51,7 @@ export function LicenseKeyDisplay({ licenseKey, productName, className }: Licens
           size="icon"
           className="h-9 w-9 shrink-0"
           onClick={() => setVisible(!visible)}
-          title={visible ? 'مخفی کردن' : 'نمایش'}
+          title={visible ? 'Hide' : 'Show'}
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </Button>
@@ -60,7 +60,7 @@ export function LicenseKeyDisplay({ licenseKey, productName, className }: Licens
           size="icon"
           className="h-9 w-9 shrink-0"
           onClick={handleCopy}
-          title={copied ? 'کپی شد' : 'کپی'}
+          title={copied ? 'Copied' : 'Copy'}
         >
           {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
         </Button>

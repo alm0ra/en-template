@@ -71,8 +71,8 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
         {/* Progress */}
         <div className="space-y-2 pb-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">پیشرفت کلی</span>
-            <span className="font-medium">{Math.round(progressPercent).toLocaleString('fa-IR')}%</span>
+            <span className="text-muted-foreground">Overall Progress</span>
+            <span className="font-medium">{Math.round(progressPercent)}%</span>
           </div>
           <Progress value={progressPercent} className="h-2" />
         </div>
@@ -90,7 +90,7 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
               <div key={mod.id}>
                 <button
                   onClick={() => toggleModule(mod.id)}
-                  className="w-full flex items-center gap-2 p-2.5 rounded-lg hover:bg-muted/50 transition-colors text-right"
+                  className="w-full flex items-center gap-2 p-2.5 rounded-lg hover:bg-muted/50 transition-colors text-left"
                 >
                   {modCompleted ? (
                     <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
@@ -100,14 +100,14 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
                   <div className="flex-1 min-w-0">
                     <span className="text-sm font-medium line-clamp-1">{mod.title}</span>
                     <span className="text-[11px] text-muted-foreground">
-                      {modLessonsDone.toLocaleString('fa-IR')}/{mod.lessons.length.toLocaleString('fa-IR')}
+                      {modLessonsDone}/{mod.lessons.length}
                     </span>
                   </div>
                   {expanded ? <ChevronUp className="h-4 w-4 text-muted-foreground shrink-0" /> : <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />}
                 </button>
 
                 {expanded && (
-                  <div className="mr-4 border-r border-border/50 space-y-0.5 py-1">
+                  <div className="ml-4 border-l border-border/50 space-y-0.5 py-1">
                     {mod.lessons.map((lesson) => {
                       const completed = isCompleted(lesson.id);
                       const isActive = activeLesson?.id === lesson.id;
@@ -118,7 +118,7 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
                           key={lesson.id}
                           onClick={() => setActiveLesson(lesson)}
                           className={cn(
-                            'w-full flex items-center gap-2 pr-3 pl-2 py-2 rounded-lg text-right text-sm transition-colors',
+                            'w-full flex items-center gap-2 pl-3 pr-2 py-2 rounded-lg text-left text-sm transition-colors',
                             isActive ? 'bg-muted font-medium' : 'hover:bg-muted/50',
                           )}
                         >
@@ -130,7 +130,7 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
                           <span className="flex-1 line-clamp-1">{lesson.title}</span>
                           {lesson.duration_minutes && (
                             <span className="text-[11px] text-muted-foreground shrink-0">
-                              {lesson.duration_minutes.toLocaleString('fa-IR')} دقیقه
+                              {lesson.duration_minutes} min
                             </span>
                           )}
                         </button>
@@ -158,7 +158,7 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
                   onClick={() => onLessonComplete(activeLesson.id, findModuleId(activeLesson.id))}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  تکمیل درس
+                  Complete Lesson
                 </Button>
               )}
             </div>
@@ -169,7 +169,7 @@ export function CoursePlayer({ modules, progress, onLessonComplete, onProgressUp
           </div>
         ) : (
           <div className="text-center py-20 text-muted-foreground">
-            یک درس را از منوی سمت راست انتخاب کنید
+            Select a lesson from the sidebar
           </div>
         )}
       </div>

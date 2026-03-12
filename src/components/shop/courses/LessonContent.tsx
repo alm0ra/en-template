@@ -31,7 +31,7 @@ export function LessonContent({ lesson, onProgressUpdate, className }: LessonCon
 
   if (lesson.type === 'video' && lesson.content_url) {
     // Check if it's an embed URL (YouTube, Vimeo, etc.)
-    const isEmbed = /youtube\.com|youtu\.be|vimeo\.com|aparat\.com/.test(lesson.content_url);
+    const isEmbed = /youtube\.com|youtu\.be|vimeo\.com/.test(lesson.content_url);
 
     return (
       <div className={cn('space-y-4', className)}>
@@ -87,7 +87,7 @@ export function LessonContent({ lesson, onProgressUpdate, className }: LessonCon
 
   return (
     <div className={cn('text-center py-12 text-muted-foreground text-sm', className)}>
-      محتوای این درس در دسترس نیست
+      This lesson's content is not available
     </div>
   );
 }

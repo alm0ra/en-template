@@ -54,7 +54,7 @@ export function ProductGrid({
     return (
       <div className={cn('flex flex-col items-center justify-center py-20 text-muted-foreground gap-3', className)}>
         <Package className="h-12 w-12 opacity-20" />
-        <p className="text-sm">محصولی یافت نشد</p>
+        <p className="text-sm">No products found</p>
       </div>
     );
   }
@@ -72,7 +72,7 @@ export function ProductGrid({
       {pagination.hasMore && (
         <div className="flex justify-center">
           <Button variant="outline" className="rounded-full px-8" onClick={loadMore}>
-            نمایش بیشتر
+            Load More
           </Button>
         </div>
       )}

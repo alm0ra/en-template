@@ -69,9 +69,9 @@ export function OrderConfirmation({
         <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
           <Check className="w-8 h-8 text-primary" />
         </div>
-        <h2 className="text-2xl font-bold">سفارش شما ثبت شد</h2>
+        <h2 className="text-2xl font-bold">Your order has been placed</h2>
         <p className="text-muted-foreground">
-          لطفاً شماره سفارش را یادداشت کنید
+          Please note your order number
         </p>
       </div>
 
@@ -79,11 +79,10 @@ export function OrderConfirmation({
       <Card className="border-primary/30 bg-primary/5">
         <CardContent className="pt-6">
           <div className="text-center space-y-3">
-            <p className="text-sm text-muted-foreground">شماره سفارش</p>
+            <p className="text-sm text-muted-foreground">Order Number</p>
             <div className="flex items-center justify-center gap-2">
               <p
                 className="text-3xl font-bold font-mono tracking-widest select-all"
-                dir="ltr"
               >
                 {order.order_number}
               </p>
@@ -101,7 +100,7 @@ export function OrderConfirmation({
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              برای پیگیری سفارش به این شماره نیاز دارید
+              You will need this number to track your order
             </p>
           </div>
         </CardContent>
@@ -110,7 +109,7 @@ export function OrderConfirmation({
       {/* Order Summary */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">خلاصه سفارش</CardTitle>
+          <CardTitle className="text-base">Order Summary</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {order.items && order.items.length > 0 && (
@@ -118,18 +117,18 @@ export function OrderConfirmation({
               {order.items.map((item, i) => (
                 <div key={i} className="flex justify-between text-sm">
                   <span>
-                    {item.name} × {item.quantity.toLocaleString('fa-IR')}
+                    {item.name} x {item.quantity}
                     {item.variant && <span className="text-muted-foreground"> ({item.variant})</span>}
                   </span>
-                  <PriceTag price={item.total} currency={order.currency || 'IRT'} />
+                  <PriceTag price={item.total} currency={order.currency || 'USD'} />
                 </div>
               ))}
               <Separator className="my-1" />
             </>
           )}
           <div className="flex justify-between font-bold">
-            <span>مبلغ قابل پرداخت</span>
-            <PriceTag price={order.total_amount} currency={order.currency || 'IRT'} />
+            <span>Amount Due</span>
+            <PriceTag price={order.total_amount} currency={order.currency || 'USD'} />
           </div>
         </CardContent>
       </Card>
@@ -138,7 +137,7 @@ export function OrderConfirmation({
       <div className="flex items-center gap-2 text-sm text-amber-600 bg-amber-50 rounded-lg p-3">
         <Clock className="h-4 w-4 shrink-0" />
         <p>
-          این سفارش تا ۱۵ دقیقه معتبر است. در صورت عدم پرداخت، سفارش لغو خواهد شد.
+          This order is valid for 15 minutes. If payment is not completed, the order will be cancelled.
         </p>
       </div>
 
@@ -152,18 +151,18 @@ export function OrderConfirmation({
         {isRedirecting ? (
           <>
             <Loader2 className="h-5 w-5 animate-spin" />
-            در حال انتقال به درگاه پرداخت...
+            Redirecting to payment gateway...
           </>
         ) : (
           <>
             <CreditCard className="h-5 w-5" />
-            پرداخت ({countdown} ثانیه)
+            Pay Now ({countdown}s)
           </>
         )}
       </Button>
 
       <p className="text-xs text-center text-muted-foreground">
-        به صورت خودکار به درگاه پرداخت منتقل می‌شوید
+        You will be automatically redirected to the payment gateway
       </p>
     </div>
   );

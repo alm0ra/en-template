@@ -2,13 +2,8 @@
 // Agent can use these types for any payment gateway
 
 export type PaymentGateway =
-  | 'zibal'
-  | 'zarinpal'
-  | 'idpay'
-  | 'oxapay'
   | 'stripe'
-  | 'paystar'
-  | 'nextpay';
+  | 'oxapay';
 
 export type PaymentStatus =
   | 'pending'
@@ -18,14 +13,14 @@ export type PaymentStatus =
   | 'expired'
   | 'refunded';
 
-export type Currency = 'IRR' | 'IRT' | 'USD' | 'EUR' | 'USDT' | 'BTC' | 'ETH';
+export type Currency = 'USD' | 'EUR' | 'GBP' | 'USDT' | 'BTC' | 'ETH';
 
 // ============================================
 // Request Types
 // ============================================
 
 export interface PaymentRequest {
-  /** Amount to charge (in smallest unit - Rials for IRR, cents for USD) */
+  /** Amount to charge (in smallest unit - cents for USD) */
   amount: number;
   /** Currency code */
   currency?: Currency;
@@ -35,7 +30,7 @@ export interface PaymentRequest {
   description?: string;
   /** Your internal order ID for tracking */
   orderId?: string;
-  /** Customer phone number (optional, for some gateways) */
+  /** Customer phone number (optional) */
   phone?: string;
   /** Customer email (optional) */
   email?: string;
@@ -72,10 +67,9 @@ export interface PaymentVerifyResponse {
   data?: {
     /** Payment status */
     status: string | number;
-    /** Reference number from bank */
+    /** Reference number */
     refNumber?: string;
     ref_id?: string;
-    Shaparak_Ref_Id?: string;
     /** Masked card number */
     cardNumber?: string;
     card_pan?: string;
@@ -97,7 +91,7 @@ export interface PaymentButtonProps {
   gateway: PaymentGateway;
   /** Amount to charge */
   amount: number;
-  /** Currency (default: IRR for Iranian gateways, USD for international) */
+  /** Currency (default: USD) */
   currency?: Currency;
   /** Payment description */
   description?: string;
@@ -122,7 +116,7 @@ export interface PaymentButtonProps {
 export interface PaymentCardProps {
   /** Payment gateway (required - set by agent) */
   gateway: PaymentGateway;
-  /** Pre-filled amount (in Tomans for Iranian, USD for international) */
+  /** Pre-filled amount (in USD) */
   defaultAmount?: number;
   /** Fixed amount (user cannot change) */
   fixedAmount?: number;
@@ -217,7 +211,6 @@ export interface UsePaymentVerifyReturn {
 export interface GatewayConfig {
   id: PaymentGateway;
   name: string;
-  nameFa: string;
   /** Feature ID for creating payment */
   createFeature: string;
   /** Feature ID for verifying payment */

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ShoppingCart, ChevronRight, Loader2 } from 'lucide-react';
+import { ShoppingCart, ChevronLeft, Loader2 } from 'lucide-react';
 import { BookingCalendar } from '@/components/shop/booking/BookingCalendar';
 import { SlotPicker } from '@/components/shop/booking/SlotPicker';
 import { BookingHoldBanner } from '@/components/shop/booking/BookingHoldBanner';
@@ -36,7 +36,7 @@ export default function BookingPage() {
       const h = await holdBookingSlot(slot.id);
       setHold(h);
     } catch {
-      toast({ title: 'خطا در رزرو موقت', description: 'لطفاً دوباره تلاش کنید', variant: 'destructive' });
+      toast({ title: 'Temporary hold failed', description: 'Please try again', variant: 'destructive' });
     } finally {
       setHoldLoading(false);
     }
@@ -45,13 +45,13 @@ export default function BookingPage() {
   const handleAddToCart = () => {
     if (!product || !selectedSlot) return;
     addItem(product, 1, `booking:${selectedSlot.id}`);
-    toast({ title: 'رزرو به سبد خرید اضافه شد', description: product.name });
+    toast({ title: 'Booking added to cart', description: product.name });
     navigate('/checkout');
   };
 
   if (productLoading) {
     return (
-      <div className="min-h-screen bg-background p-4" dir="rtl">
+      <div className="min-h-screen bg-background p-4" dir="ltr">
         <div className="max-w-xl mx-auto space-y-4">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-64 w-full rounded-xl" />
@@ -63,25 +63,25 @@ export default function BookingPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
-        <p className="text-muted-foreground">محصول یافت نشد</p>
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="ltr">
+        <p className="text-muted-foreground">Product not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <title>رزرو - {product.name}</title>
+    <div className="min-h-screen bg-background" dir="ltr">
+      <title>Book - {product.name}</title>
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-14">
             <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => navigate(`/shop/${slug}`)}>
-              <ChevronRight className="h-4 w-4" />
-              بازگشت
+              <ChevronLeft className="h-4 w-4" />
+              Back
             </Button>
-            <h1 className="text-sm font-medium line-clamp-1">رزرو {product.name}</h1>
+            <h1 className="text-sm font-medium line-clamp-1">Book {product.name}</h1>
           </div>
         </div>
       </header>
@@ -98,7 +98,7 @@ export default function BookingPage() {
         {/* Calendar */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">انتخاب تاریخ</CardTitle>
+            <CardTitle className="text-base">Select Date</CardTitle>
           </CardHeader>
           <CardContent>
             <BookingCalendar
@@ -112,7 +112,7 @@ export default function BookingPage() {
         {selectedDate && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">انتخاب ساعت</CardTitle>
+              <CardTitle className="text-base">Select Time</CardTitle>
             </CardHeader>
             <CardContent>
               {slotsLoading ? (
@@ -135,17 +135,17 @@ export default function BookingPage() {
           <Card>
             <CardContent className="p-4 space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">محصول</span>
+                <span className="text-muted-foreground">Product</span>
                 <span className="font-medium">{product.name}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">قیمت</span>
+                <span className="text-muted-foreground">Price</span>
                 <PriceTag price={selectedSlot.price || product.price} currency={product.currency} />
               </div>
               <Button className="w-full gap-2" onClick={handleAddToCart} disabled={holdLoading}>
                 {holdLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
-                افزودن به سبد و ادامه
+                Add to Cart & Continue
               </Button>
             </CardContent>
           </Card>

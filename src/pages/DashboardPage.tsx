@@ -24,17 +24,17 @@ import type { Order } from '@/lib/shop/types';
 import type { DigitalFulfillmentWithToken } from '@/lib/shop/service';
 
 const STATUS_MAP: Record<string, { label: string; color: string }> = {
-  pending: { label: 'در انتظار', color: 'bg-yellow-100 text-yellow-800' },
-  paid: { label: 'پرداخت شده', color: 'bg-green-100 text-green-800' },
-  processing: { label: 'پردازش', color: 'bg-blue-100 text-blue-800' },
-  shipped: { label: 'ارسال شده', color: 'bg-purple-100 text-purple-800' },
-  delivered: { label: 'تحویل', color: 'bg-green-100 text-green-800' },
-  partially_fulfilled: { label: 'تحویل جزئی', color: 'bg-blue-100 text-blue-800' },
-  fulfilled: { label: 'تکمیل', color: 'bg-green-100 text-green-800' },
-  completed: { label: 'انجام شده', color: 'bg-green-100 text-green-800' },
-  cancelled: { label: 'لغو', color: 'bg-red-100 text-red-800' },
-  refunded: { label: 'مرجوع', color: 'bg-gray-100 text-gray-800' },
-  expired: { label: 'منقضی', color: 'bg-orange-100 text-orange-800' },
+  pending: { label: 'Pending', color: 'bg-yellow-100 text-yellow-800' },
+  paid: { label: 'Paid', color: 'bg-green-100 text-green-800' },
+  processing: { label: 'Processing', color: 'bg-blue-100 text-blue-800' },
+  shipped: { label: 'Shipped', color: 'bg-purple-100 text-purple-800' },
+  delivered: { label: 'Delivered', color: 'bg-green-100 text-green-800' },
+  partially_fulfilled: { label: 'Partially Fulfilled', color: 'bg-blue-100 text-blue-800' },
+  fulfilled: { label: 'Fulfilled', color: 'bg-green-100 text-green-800' },
+  completed: { label: 'Completed', color: 'bg-green-100 text-green-800' },
+  cancelled: { label: 'Cancelled', color: 'bg-red-100 text-red-800' },
+  refunded: { label: 'Refunded', color: 'bg-gray-100 text-gray-800' },
+  expired: { label: 'Expired', color: 'bg-orange-100 text-orange-800' },
 };
 
 function OrderCard({ order }: { order: Order }) {
@@ -46,9 +46,9 @@ function OrderCard({ order }: { order: Order }) {
       <CardContent className="p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-medium" dir="ltr">{order.order_number}</p>
+            <p className="text-sm font-medium">{order.order_number}</p>
             <p className="text-xs text-muted-foreground">
-              {new Date(order.created_at).toLocaleDateString('fa-IR')}
+              {new Date(order.created_at).toLocaleDateString('en-US')}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -62,7 +62,7 @@ function OrderCard({ order }: { order: Order }) {
             onClick={() => setExpanded(!expanded)}
             className="text-xs text-muted-foreground hover:text-foreground mt-2"
           >
-            {expanded ? 'بستن جزئیات' : `${order.items.length.toLocaleString('fa-IR')} آیتم — مشاهده جزئیات`}
+            {expanded ? 'Hide details' : `${order.items.length} item(s) — View details`}
           </button>
         )}
 
@@ -71,14 +71,14 @@ function OrderCard({ order }: { order: Order }) {
             <Separator />
             {order.items.map((item, i) => (
               <div key={i} className="flex justify-between text-sm">
-                <span className="text-muted-foreground">{item.name} × {item.quantity.toLocaleString('fa-IR')}</span>
+                <span className="text-muted-foreground">{item.name} x {item.quantity}</span>
                 <PriceTag price={item.total} currency={order.currency} className="text-sm" />
               </div>
             ))}
             {order.fulfillments && order.fulfillments.length > 0 && (
               <div className="space-y-2 pt-2">
                 <Separator />
-                <p className="text-xs font-medium">وضعیت تحویل</p>
+                <p className="text-xs font-medium">Fulfillment Status</p>
                 {order.fulfillments.map((f) => (
                   <FulfillmentStatusDisplay key={f.id} fulfillment={f} />
                 ))}
@@ -96,7 +96,7 @@ function DigitalFulfillmentsList({ fulfillments, download }: {
   download: (fulfillmentId: string, fileId: string, accessToken?: string) => Promise<{ download_url: string }>;
 }) {
   if (fulfillments.length === 0) {
-    return <p className="text-center py-8 text-sm text-muted-foreground">دانلود یا لایسنسی ندارید</p>;
+    return <p className="text-center py-8 text-sm text-muted-foreground">No downloads or licenses available</p>;
   }
 
   return (
@@ -136,8 +136,8 @@ function DashboardContent() {
   const tabTriggerClass = 'text-xs sm:text-sm px-3 sm:px-4';
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <title>پنل کاربری</title>
+    <div className="min-h-screen bg-background" dir="ltr">
+      <title>Dashboard</title>
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b">
@@ -145,10 +145,10 @@ function DashboardContent() {
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
               <button onClick={() => navigate('/shop')} className="text-lg font-bold">
-                فروشگاه
+                Shop
               </button>
               <span className="text-muted-foreground/30">|</span>
-              <span className="text-sm text-muted-foreground">پنل کاربری</span>
+              <span className="text-sm text-muted-foreground">Dashboard</span>
             </div>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" onClick={() => navigate('/shop')}>
@@ -156,7 +156,7 @@ function DashboardContent() {
               </Button>
               <Button variant="ghost" size="sm" className="gap-2 text-xs" onClick={logout}>
                 <LogOut className="h-4 w-4" />
-                <span className="hidden sm:inline">خروج</span>
+                <span className="hidden sm:inline">Sign Out</span>
               </Button>
             </div>
           </div>
@@ -171,18 +171,18 @@ function DashboardContent() {
               <Package className="h-5 w-5 text-muted-foreground" />
             </div>
             <div>
-              <p className="text-sm font-medium" dir="ltr">{user.phone || user.email || 'کاربر'}</p>
-              <p className="text-xs text-muted-foreground">حساب کاربری</p>
+              <p className="text-sm font-medium">{user.phone || user.email || 'User'}</p>
+              <p className="text-xs text-muted-foreground">Account</p>
             </div>
           </div>
         )}
 
-        <Tabs defaultValue="orders" dir="rtl">
+        <Tabs defaultValue="orders" dir="ltr">
           <TabsList className="w-full justify-start">
-            <TabsTrigger value="orders" className={tabTriggerClass}>سفارشات</TabsTrigger>
-            <TabsTrigger value="subscriptions" className={tabTriggerClass}>اشتراک‌ها</TabsTrigger>
-            <TabsTrigger value="courses" className={tabTriggerClass}>دوره‌ها</TabsTrigger>
-            <TabsTrigger value="downloads" className={tabTriggerClass}>دانلودها</TabsTrigger>
+            <TabsTrigger value="orders" className={tabTriggerClass}>Orders</TabsTrigger>
+            <TabsTrigger value="subscriptions" className={tabTriggerClass}>Subscriptions</TabsTrigger>
+            <TabsTrigger value="courses" className={tabTriggerClass}>Courses</TabsTrigger>
+            <TabsTrigger value="downloads" className={tabTriggerClass}>Downloads</TabsTrigger>
           </TabsList>
 
           {/* Orders Tab */}
@@ -191,9 +191,9 @@ function DashboardContent() {
               <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
             ) : !orders?.length ? (
               <div className="text-center py-12 space-y-3">
-                <p className="text-sm text-muted-foreground">سفارشی ثبت نشده</p>
+                <p className="text-sm text-muted-foreground">No orders yet</p>
                 <Button variant="outline" size="sm" asChild>
-                  <Link to="/shop">مشاهده محصولات</Link>
+                  <Link to="/shop">Browse Products</Link>
                 </Button>
               </div>
             ) : (
@@ -218,7 +218,7 @@ function DashboardContent() {
             {coursesLoading ? (
               <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
             ) : !courses.length ? (
-              <p className="text-center py-12 text-sm text-muted-foreground">دوره‌ای ثبت‌نام نکرده‌اید</p>
+              <p className="text-center py-12 text-sm text-muted-foreground">You haven't enrolled in any courses</p>
             ) : (
               <div className="space-y-3">
                 {courses.map((c) => <CourseCard key={c.id} enrollment={c} />)}

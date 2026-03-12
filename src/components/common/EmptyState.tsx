@@ -15,7 +15,7 @@ interface EmptyStateProps {
 
 export function EmptyState({
   icon: Icon = Inbox,
-  title = "موردی یافت نشد",
+  title = "No items found",
   description,
   action,
   className,

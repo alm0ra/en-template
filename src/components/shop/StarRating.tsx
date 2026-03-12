@@ -16,7 +16,7 @@ export function StarRating({ value, onChange, readonly = false, size = 'md', cla
   const starSize = SIZES[size];
 
   return (
-    <div className={cn('flex items-center gap-0.5', className)} dir="ltr">
+    <div className={cn('flex items-center gap-0.5', className)}>
       {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}

@@ -55,13 +55,12 @@ export async function createPayment(
   const body: Record<string, unknown> = {
     amount: request.amount,
     callbackUrl,
-    callback: callbackUrl, // IDPay uses 'callback'
-    callback_url: callbackUrl, // Some gateways use snake_case
+    callback: callbackUrl,
+    callback_url: callbackUrl,
     return_url: callbackUrl, // OxaPay uses return_url
     success_url: `${callbackUrl}&status=success`, // Stripe
     cancel_url: `${callbackUrl}&status=cancelled`, // Stripe
     description: request.description || 'Payment',
-    desc: request.description, // IDPay uses 'desc'
     product_name: request.description, // Stripe
     orderId: request.orderId,
     order_id: request.orderId,
@@ -69,7 +68,7 @@ export async function createPayment(
     phone: request.phone,
     customer_phone: request.phone,
     email: request.email,
-    mail: request.email, // IDPay
+    mail: request.email,
     name: request.name,
     currency: request.currency || config.defaultCurrency,
     metadata: request.metadata,
@@ -101,7 +100,7 @@ export async function createPayment(
     if (!response.ok || !data.success) {
       return {
         success: false,
-        error: data.error || 'خطا در ایجاد پرداخت',
+        error: data.error || 'Failed to create payment',
       };
     }
 
@@ -116,7 +115,7 @@ export async function createPayment(
   } catch (error) {
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'خطا در ارتباط با سرور',
+      error: error instanceof Error ? error.message : 'Server communication error',
     };
   }
 }
@@ -156,37 +155,34 @@ export async function verifyPayment(
     if (!response.ok) {
       return {
         success: false,
-        error: data.error || 'خطا در تأیید پرداخت',
+        error: data.error || 'Payment verification failed',
       };
     }
 
     // Check if payment was successful based on various gateway responses
     const isSuccess =
       data.success && (
-        data.data?.result === 100 || // Zibal success
-        data.data?.result === 201 || // Zibal already verified
-        data.data?.status === 100 || // IDPay
-        data.data?.status === 'success' || // ZarinPal
+        data.data?.status === 'success' ||
         data.data?.status === 'paid' || // Stripe
         data.data?.status === 'Paid' || // OxaPay
-        data.data?.code === 0 // NextPay
+        data.data?.code === 0
       );
 
     return {
       success: isSuccess,
       data: {
         status: data.data?.status || data.data?.result,
-        refNumber: data.data?.refNumber || data.data?.ref_id || data.data?.Shaparak_Ref_Id,
+        refNumber: data.data?.refNumber || data.data?.ref_id,
         cardNumber: data.data?.cardNumber || data.data?.card_pan || data.data?.card_number,
         amount: data.data?.amount,
         ...data.data,
       },
-      error: isSuccess ? undefined : data.error || 'پرداخت موفق نبود',
+      error: isSuccess ? undefined : data.error || 'Payment was not successful',
     };
   } catch (error) {
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'خطا در ارتباط با سرور',
+      error: error instanceof Error ? error.message : 'Server communication error',
     };
   }
 }

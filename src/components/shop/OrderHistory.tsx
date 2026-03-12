@@ -1,13 +1,12 @@
 // OrderHistory - displays authenticated user's order history
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Package, ChevronLeft, RefreshCw, LogIn } from 'lucide-react';
+import { Package, ChevronRight, RefreshCw, LogIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMyOrders } from '@/hooks/use-my-orders';
 import { PriceTag } from './PriceTag';
-import { OrderStatus } from './OrderStatus';
 import type { Order } from '@/lib/shop/types';
 
 interface OrderHistoryProps {
@@ -26,15 +25,15 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
         <CardContent className="py-12 text-center space-y-4">
           <LogIn className="w-12 h-12 mx-auto text-muted-foreground" />
           <div className="space-y-2">
-            <h3 className="font-medium">برای مشاهده تاریخچه سفارشات وارد شوید</h3>
+            <h3 className="font-medium">Log in to view your order history</h3>
             <p className="text-sm text-muted-foreground">
-              با ورود به حساب کاربری، تمام سفارشات خود را مشاهده کنید
+              Sign in to your account to see all your orders
             </p>
           </div>
           {onLoginClick && (
             <Button onClick={onLoginClick} className="gap-2">
               <LogIn className="w-4 h-4" />
-              ورود به حساب
+              Sign In
             </Button>
           )}
         </CardContent>
@@ -71,7 +70,7 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
           <p className="text-destructive">{error}</p>
           <Button variant="outline" onClick={refresh} className="gap-2">
             <RefreshCw className="w-4 h-4" />
-            تلاش مجدد
+            Try Again
           </Button>
         </CardContent>
       </Card>
@@ -85,9 +84,9 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
         <CardContent className="py-12 text-center space-y-4">
           <Package className="w-12 h-12 mx-auto text-muted-foreground" />
           <div className="space-y-2">
-            <h3 className="font-medium">هنوز سفارشی ثبت نکرده‌اید</h3>
+            <h3 className="font-medium">No orders yet</h3>
             <p className="text-sm text-muted-foreground">
-              سفارشات شما اینجا نمایش داده می‌شود
+              Your orders will appear here
             </p>
           </div>
         </CardContent>
@@ -99,7 +98,7 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
   return (
     <div className={cn('space-y-4', className)}>
       <div className="flex justify-between items-center">
-        <h2 className="font-bold">سفارشات من</h2>
+        <h2 className="font-bold">My Orders</h2>
         <Button variant="ghost" size="sm" onClick={refresh} disabled={isLoading}>
           <RefreshCw className={cn('w-4 h-4', isLoading && 'animate-spin')} />
         </Button>
@@ -119,22 +118,22 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
               <div className="flex items-center justify-between gap-4">
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-sm font-medium" dir="ltr">
+                    <span className="font-mono text-sm font-medium">
                       {order.order_number}
                     </span>
                     <OrderStatusBadge status={order.status} />
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    {order.items?.length || 0} محصول
+                    {order.items?.length || 0} items
                     {order.created_at && (
-                      <span className="mx-2">•</span>
+                      <span className="mx-2">&bull;</span>
                     )}
                     {order.created_at && formatDate(order.created_at)}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <PriceTag price={order.total_amount} currency={order.currency} />
-                  {onOrderClick && <ChevronLeft className="w-4 h-4 text-muted-foreground" />}
+                  {onOrderClick && <ChevronRight className="w-4 h-4 text-muted-foreground" />}
                 </div>
               </div>
             </CardContent>
@@ -145,7 +144,7 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
       {hasMore && (
         <div className="flex justify-center">
           <Button variant="outline" onClick={loadMore} disabled={isLoading}>
-            {isLoading ? 'در حال بارگذاری...' : 'نمایش بیشتر'}
+            {isLoading ? 'Loading...' : 'Load More'}
           </Button>
         </div>
       )}
@@ -153,11 +152,11 @@ export function OrderHistory({ onOrderClick, onLoginClick, className }: OrderHis
   );
 }
 
-// Helper: Format date in Persian
+// Helper: Format date in English
 function formatDate(dateStr: string): string {
   try {
     const date = new Date(dateStr);
-    return new Intl.DateTimeFormat('fa-IR', {
+    return new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -170,14 +169,14 @@ function formatDate(dateStr: string): string {
 // Helper: Order status badge
 function OrderStatusBadge({ status }: { status: string }) {
   const statusConfig: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-    pending: { label: 'در انتظار پرداخت', variant: 'outline' },
-    paid: { label: 'پرداخت شده', variant: 'default' },
-    processing: { label: 'در حال پردازش', variant: 'secondary' },
-    shipped: { label: 'ارسال شده', variant: 'secondary' },
-    delivered: { label: 'تحویل شده', variant: 'default' },
-    cancelled: { label: 'لغو شده', variant: 'destructive' },
-    refunded: { label: 'مسترد شده', variant: 'destructive' },
-    expired: { label: 'منقضی شده', variant: 'destructive' },
+    pending: { label: 'Pending Payment', variant: 'outline' },
+    paid: { label: 'Paid', variant: 'default' },
+    processing: { label: 'Processing', variant: 'secondary' },
+    shipped: { label: 'Shipped', variant: 'secondary' },
+    delivered: { label: 'Delivered', variant: 'default' },
+    cancelled: { label: 'Cancelled', variant: 'destructive' },
+    refunded: { label: 'Refunded', variant: 'destructive' },
+    expired: { label: 'Expired', variant: 'destructive' },
   };
 
   const config = statusConfig[status] || { label: status, variant: 'outline' as const };

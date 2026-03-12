@@ -20,33 +20,33 @@ export function BlogHeader({ showSearch = false, onSearch, searchValue = '', cla
           <div className="flex items-center gap-2 sm:gap-3">
             <Link to="/" className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 font-bold text-base hover:bg-muted transition-colors">
               <Store className="h-4 w-4" />
-              <span>فروشگاه</span>
+              <span>Store</span>
             </Link>
             <Link
               to="/blog"
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <BookOpen className="h-4 w-4" />
-              بلاگ
+              Blog
             </Link>
           </div>
 
-          {!showSearch && <div className="text-xs text-muted-foreground px-1">مطالب و آموزش‌ها</div>}
+          {!showSearch && <div className="text-xs text-muted-foreground px-1">Articles & Tutorials</div>}
 
           {showSearch && onSearch && (
             <div className="w-full sm:w-[340px] md:w-[420px] relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
                 value={searchValue}
                 onChange={(e) => onSearch(e.target.value)}
-                placeholder="جستجو در مقالات..."
-                className="pr-9 h-10 text-sm bg-background"
+                placeholder="Search articles..."
+                className="pl-9 h-10 text-sm bg-background"
               />
               {searchValue && (
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="absolute left-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                   onClick={() => onSearch('')}
                 >
                   <X className="h-3.5 w-3.5" />

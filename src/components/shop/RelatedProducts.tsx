@@ -56,7 +56,7 @@ export function RelatedProducts({ slug, className }: RelatedProductsProps) {
   if (isLoading) {
     return (
       <div className={cn('space-y-4', className)}>
-        <h2 className="text-xl font-bold">محصولات مرتبط</h2>
+        <h2 className="text-xl font-bold">Related Products</h2>
         <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="w-[220px] aspect-[3/4] rounded-xl shrink-0" />
@@ -71,7 +71,7 @@ export function RelatedProducts({ slug, className }: RelatedProductsProps) {
   return (
     <div className={cn('space-y-4', className)}>
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">محصولات مرتبط</h2>
+        <h2 className="text-xl font-bold">Related Products</h2>
         <div className="hidden sm:flex items-center gap-1">
           <Button
             variant="ghost"
@@ -80,7 +80,7 @@ export function RelatedProducts({ slug, className }: RelatedProductsProps) {
             disabled={!canScrollLeft}
             onClick={() => scroll('left')}
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"
@@ -89,7 +89,7 @@ export function RelatedProducts({ slug, className }: RelatedProductsProps) {
             disabled={!canScrollRight}
             onClick={() => scroll('right')}
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
       </div>

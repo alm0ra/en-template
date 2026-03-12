@@ -12,7 +12,7 @@ interface SlotPickerProps {
 
 function formatTime(iso: string): string {
   try {
-    return new Date(iso).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    return new Date(iso).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
   } catch {
     return iso;
   }
@@ -22,7 +22,7 @@ export function SlotPicker({ slots, selectedSlotId, onSlotSelect, className }: S
   if (slots.length === 0) {
     return (
       <div className={cn('text-center py-8 text-sm text-muted-foreground', className)}>
-        زمانی برای رزرو در این تاریخ موجود نیست
+        No time slots available for this date
       </div>
     );
   }
@@ -53,7 +53,7 @@ export function SlotPicker({ slots, selectedSlotId, onSlotSelect, className }: S
               'text-[11px]',
               full ? 'text-destructive' : slot.available_spots <= 2 ? 'text-orange-500' : 'text-muted-foreground'
             )}>
-              {full ? 'تکمیل' : `${slot.available_spots.toLocaleString('fa-IR')} ظرفیت`}
+              {full ? 'Full' : `${slot.available_spots} spots`}
             </span>
           </button>
         );

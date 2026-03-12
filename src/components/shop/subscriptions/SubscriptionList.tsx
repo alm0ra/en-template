@@ -24,7 +24,7 @@ export function SubscriptionList({ subscriptions, isLoading, onCancel, onRenew, 
   if (subscriptions.length === 0) {
     return (
       <div className={cn('text-center py-12 text-sm text-muted-foreground', className)}>
-        اشتراک فعالی ندارید
+        You have no active subscriptions
       </div>
     );
   }

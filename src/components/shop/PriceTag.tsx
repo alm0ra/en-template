@@ -8,17 +8,11 @@ interface PriceTagProps {
   className?: string;
 }
 
-function formatPrice(amount: number, currency = 'IRR'): string {
-  if (currency === 'IRR') {
-    return new Intl.NumberFormat('fa-IR').format(Math.floor(amount / 10)) + ' تومان';
-  }
-  if (currency === 'IRT') {
-    return new Intl.NumberFormat('fa-IR').format(amount) + ' تومان';
-  }
+function formatPrice(amount: number, currency = 'USD'): string {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount);
 }
 
-export function PriceTag({ price, comparePrice, currency = 'IRR', className }: PriceTagProps) {
+export function PriceTag({ price, comparePrice, currency = 'USD', className }: PriceTagProps) {
   const hasDiscount = comparePrice && comparePrice > price;
   const discountPercent = hasDiscount
     ? Math.round(((comparePrice - price) / comparePrice) * 100)
@@ -33,7 +27,7 @@ export function PriceTag({ price, comparePrice, currency = 'IRR', className }: P
             {formatPrice(comparePrice, currency)}
           </span>
           <span className="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full font-medium">
-            {discountPercent}%-
+            {discountPercent}% OFF
           </span>
         </>
       )}

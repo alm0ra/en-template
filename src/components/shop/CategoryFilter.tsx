@@ -20,7 +20,7 @@ export function CategoryFilter({
   if (categories.length === 0) return null;
 
   const allItems = [
-    { slug: undefined, name: 'همه' },
+    { slug: undefined, name: 'All' },
     ...categories.map((c) => ({ slug: c.slug, name: c.name })),
   ];
 
@@ -32,7 +32,7 @@ export function CategoryFilter({
             key={item.slug ?? '_all'}
             onClick={() => onChange?.(item.slug)}
             className={cn(
-              'px-4 py-2 rounded-xl text-sm text-right transition-colors',
+              'px-4 py-2 rounded-xl text-sm text-left transition-colors',
               selected === item.slug || (!selected && !item.slug)
                 ? 'bg-foreground text-background font-medium'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground'

@@ -24,7 +24,7 @@ export function useAuth() {
     try {
       await requestOtp(phone);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'خطا در ارسال کد';
+      const msg = err instanceof Error ? err.message : 'Failed to send code';
       setError(msg);
       throw err;
     } finally {
@@ -39,7 +39,7 @@ export function useAuth() {
       const s = await verifyOtp(phone, token);
       return s;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'کد وارد شده نامعتبر است';
+      const msg = err instanceof Error ? err.message : 'Invalid verification code';
       setError(msg);
       throw err;
     } finally {

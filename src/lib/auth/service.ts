@@ -6,26 +6,26 @@ const SESSION_KEY = 'auth_session';
 const TOKEN_KEY = 'auth_token';
 const listeners = new Set<(session: AuthSession | null) => void>();
 
-// Map backend error messages to user-friendly Farsi
+// Map backend error messages to user-friendly English
 const ERROR_MAP: Record<string, string> = {
-  'phone is required': 'شماره موبایل الزامی است',
-  'Invalid phone number format': 'فرمت شماره موبایل نامعتبر است',
-  'phone and token are required': 'شماره و کد تأیید الزامی است',
-  'No OTP requested for this phone': 'کدی برای این شماره ارسال نشده است',
-  'OTP expired. Request a new one.': 'کد تأیید منقضی شده. لطفاً کد جدید دریافت کنید',
-  'Too many attempts. Request a new OTP.': 'تعداد تلاش‌ها زیاد شد. لطفاً کد جدید دریافت کنید',
-  'Invalid OTP code': 'کد وارد شده اشتباه است',
-  'Failed to send OTP': 'خطا در ارسال کد تأیید',
-  'Failed to create user account': 'خطا در ایجاد حساب کاربری',
-  'Authentication failed': 'خطا در احراز هویت',
+  'phone is required': 'Phone number is required',
+  'Invalid phone number format': 'Invalid phone number format',
+  'phone and token are required': 'Phone number and verification code are required',
+  'No OTP requested for this phone': 'No code was sent to this number',
+  'OTP expired. Request a new one.': 'Verification code expired. Please request a new one',
+  'Too many attempts. Request a new OTP.': 'Too many attempts. Please request a new code',
+  'Invalid OTP code': 'Invalid verification code',
+  'Failed to send OTP': 'Failed to send verification code',
+  'Failed to create user account': 'Failed to create user account',
+  'Authentication failed': 'Authentication failed',
 };
 
 function translateError(msg: string): string {
   if (ERROR_MAP[msg]) return ERROR_MAP[msg];
   if (msg.includes('SMS integration') || msg.includes('Kavenegar'))
-    return 'سرویس پیامک فعال نیست. (از بخش مدیریت سایت → اینتگریشن‌ها، سرویس پیامک را فعال کنید)';
+    return 'SMS service is not enabled. Please enable an SMS integration in site settings.';
   if (msg.includes('Rate limit') || msg.includes('Too many'))
-    return 'تعداد درخواست‌ها زیاد شد. لطفاً کمی صبر کنید';
+    return 'Too many requests. Please wait a moment and try again';
   return msg;
 }
 

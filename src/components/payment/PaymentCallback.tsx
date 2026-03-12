@@ -52,7 +52,7 @@ export function PaymentCallback({
   };
 
   // Extract data from response
-  const refNumber = data?.data?.refNumber || data?.data?.ref_id || data?.data?.Shaparak_Ref_Id;
+  const refNumber = (data?.data?.refNumber || data?.data?.ref_id) as string | undefined;
   const cardNumber = data?.data?.cardNumber || data?.data?.card_pan || data?.data?.card_number;
   const amount = data?.data?.amount;
 

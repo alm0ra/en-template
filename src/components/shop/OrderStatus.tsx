@@ -1,5 +1,5 @@
 // OrderStatus - order tracking with fulfillment display
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,17 +20,17 @@ interface OrderStatusProps {
 }
 
 const STATUS_MAP: Record<string, { label: string; color: string; icon: React.ElementType }> = {
-  pending: { label: 'در انتظار پرداخت', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
-  paid: { label: 'پرداخت شده', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
-  processing: { label: 'در حال پردازش', color: 'bg-blue-100 text-blue-800', icon: Package },
-  shipped: { label: 'ارسال شده', color: 'bg-purple-100 text-purple-800', icon: Truck },
-  delivered: { label: 'تحویل داده شده', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
-  partially_fulfilled: { label: 'تحویل جزئی', color: 'bg-blue-100 text-blue-800', icon: Package },
-  fulfilled: { label: 'تکمیل شده', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
-  completed: { label: 'انجام شده', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
-  cancelled: { label: 'لغو شده', color: 'bg-red-100 text-red-800', icon: XCircle },
-  refunded: { label: 'مرجوع شده', color: 'bg-gray-100 text-gray-800', icon: XCircle },
-  expired: { label: 'منقضی شده', color: 'bg-orange-100 text-orange-800', icon: Clock },
+  pending: { label: 'Pending Payment', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
+  paid: { label: 'Paid', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
+  processing: { label: 'Processing', color: 'bg-blue-100 text-blue-800', icon: Package },
+  shipped: { label: 'Shipped', color: 'bg-purple-100 text-purple-800', icon: Truck },
+  delivered: { label: 'Delivered', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
+  partially_fulfilled: { label: 'Partially Fulfilled', color: 'bg-blue-100 text-blue-800', icon: Package },
+  fulfilled: { label: 'Fulfilled', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
+  completed: { label: 'Completed', color: 'bg-green-100 text-green-800', icon: CheckCircle2 },
+  cancelled: { label: 'Cancelled', color: 'bg-red-100 text-red-800', icon: XCircle },
+  refunded: { label: 'Refunded', color: 'bg-gray-100 text-gray-800', icon: XCircle },
+  expired: { label: 'Expired', color: 'bg-orange-100 text-orange-800', icon: Clock },
 };
 
 export function OrderStatus({ orderNumber: initialOrderNumber, className }: OrderStatusProps) {
@@ -58,13 +58,12 @@ export function OrderStatus({ orderNumber: initialOrderNumber, className }: Orde
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="شماره سفارش را وارد کنید"
-          dir="ltr"
+          placeholder="Enter your order number"
           className="flex-1"
         />
         <Button type="submit" disabled={isLoading} className="gap-2">
           {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-          پیگیری
+          Track
         </Button>
       </form>
 
@@ -74,9 +73,9 @@ export function OrderStatus({ orderNumber: initialOrderNumber, className }: Orde
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">سفارش {order.order_number}</CardTitle>
+              <CardTitle className="text-lg">Order {order.order_number}</CardTitle>
               <Badge className={statusInfo.color}>
-                <statusInfo.icon className="h-3.5 w-3.5 ml-1" />
+                <statusInfo.icon className="h-3.5 w-3.5 mr-1" />
                 {statusInfo.label}
               </Badge>
             </div>
@@ -94,12 +93,12 @@ export function OrderStatus({ orderNumber: initialOrderNumber, className }: Orde
               </>
             )}
             <div className="flex justify-between font-bold">
-              <span>مبلغ کل</span>
+              <span>Total</span>
               <PriceTag price={order.total_amount} currency={order.currency} />
             </div>
             {order.created_at && (
               <p className="text-xs text-muted-foreground">
-                تاریخ ثبت: {new Date(order.created_at).toLocaleDateString('fa-IR')}
+                Order Date: {new Date(order.created_at).toLocaleDateString('en-US')}
               </p>
             )}
 
@@ -108,7 +107,7 @@ export function OrderStatus({ orderNumber: initialOrderNumber, className }: Orde
               <>
                 <Separator />
                 <div className="space-y-2">
-                  <p className="text-sm font-medium">وضعیت تحویل</p>
+                  <p className="text-sm font-medium">Delivery Status</p>
                   {fulfillments.map((f) => (
                     <FulfillmentStatusDisplay key={f.id} fulfillment={f} />
                   ))}
@@ -121,7 +120,7 @@ export function OrderStatus({ orderNumber: initialOrderNumber, className }: Orde
               <>
                 <Separator />
                 <div className="space-y-3">
-                  <p className="text-sm font-medium">دسترسی‌های شما</p>
+                  <p className="text-sm font-medium">Your Access</p>
                   {fulfillments.map((f) => {
                     if (f.fulfillment_type === 'license_key' && f.license_key_masked) {
                       return (

@@ -27,8 +27,8 @@ export function ImageLightbox({ images, currentIndex, open, onOpenChange, onInde
   useEffect(() => {
     if (!open) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') goNext(); // RTL: left = next
-      if (e.key === 'ArrowRight') goPrev(); // RTL: right = prev
+      if (e.key === 'ArrowRight') goNext(); // LTR: right = next
+      if (e.key === 'ArrowLeft') goPrev(); // LTR: left = prev
       if (e.key === 'Escape') onOpenChange(false);
     };
     window.addEventListener('keydown', handleKey);
@@ -45,7 +45,7 @@ export function ImageLightbox({ images, currentIndex, open, onOpenChange, onInde
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-2 left-2 z-10 text-white hover:bg-white/20"
+            className="absolute top-2 right-2 z-10 text-white hover:bg-white/20"
             onClick={() => onOpenChange(false)}
           >
             <X className="h-5 w-5" />
@@ -56,20 +56,20 @@ export function ImageLightbox({ images, currentIndex, open, onOpenChange, onInde
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 z-10 text-white hover:bg-white/20 h-12 w-12"
+              className="absolute left-2 z-10 text-white hover:bg-white/20 h-12 w-12"
               onClick={goPrev}
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronLeft className="h-6 w-6" />
             </Button>
           )}
           {hasNext && (
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-2 z-10 text-white hover:bg-white/20 h-12 w-12"
+              className="absolute right-2 z-10 text-white hover:bg-white/20 h-12 w-12"
               onClick={goNext}
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronRight className="h-6 w-6" />
             </Button>
           )}
 

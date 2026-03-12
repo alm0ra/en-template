@@ -37,28 +37,26 @@ export function PriceRangeFilter({ minPrice, maxPrice, onChange, layout = 'horiz
         <div className="space-y-2">
           <Input
             type="number"
-            placeholder="از (تومان)"
+            placeholder="Min ($)"
             value={min}
             onChange={(e) => setMin(e.target.value)}
             className="h-9 rounded-xl text-sm"
-            dir="ltr"
           />
           <Input
             type="number"
-            placeholder="تا (تومان)"
+            placeholder="Max ($)"
             value={max}
             onChange={(e) => setMax(e.target.value)}
             className="h-9 rounded-xl text-sm"
-            dir="ltr"
           />
         </div>
         <div className="flex items-center gap-2">
           <Button size="sm" className="h-8 rounded-full flex-1" onClick={handleApply}>
-            اعمال
+            Apply
           </Button>
           {hasFilter && (
             <Button size="sm" variant="ghost" className="h-8 rounded-full" onClick={handleClear}>
-              حذف
+              Clear
             </Button>
           )}
         </div>
@@ -68,33 +66,31 @@ export function PriceRangeFilter({ minPrice, maxPrice, onChange, layout = 'horiz
 
   return (
     <div className={cn('flex items-center gap-3 flex-wrap', className)}>
-      <span className="text-sm text-muted-foreground shrink-0">محدوده قیمت:</span>
+      <span className="text-sm text-muted-foreground shrink-0">Price Range:</span>
       <div className="flex items-center gap-2">
         <Input
           type="number"
-          placeholder="از"
+          placeholder="Min"
           value={min}
           onChange={(e) => setMin(e.target.value)}
           className="w-28 h-9 rounded-xl text-sm"
-          dir="ltr"
         />
-        <span className="text-muted-foreground/40">—</span>
+        <span className="text-muted-foreground/40">&mdash;</span>
         <Input
           type="number"
-          placeholder="تا"
+          placeholder="Max"
           value={max}
           onChange={(e) => setMax(e.target.value)}
           className="w-28 h-9 rounded-xl text-sm"
-          dir="ltr"
         />
-        <span className="text-xs text-muted-foreground">تومان</span>
+        <span className="text-xs text-muted-foreground">USD</span>
       </div>
       <Button size="sm" className="h-9 rounded-full" onClick={handleApply}>
-        اعمال
+        Apply
       </Button>
       {hasFilter && (
         <button onClick={handleClear} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-          حذف
+          Clear
         </button>
       )}
     </div>

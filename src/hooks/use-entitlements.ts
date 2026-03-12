@@ -15,7 +15,7 @@ export function useMyEntitlements() {
       const data = await getMyDigitalFulfillments();
       setFulfillments(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'خطا در دریافت دسترسی‌ها');
+      setError(err instanceof Error ? err.message : 'Failed to fetch entitlements');
     } finally {
       setIsLoading(false);
     }

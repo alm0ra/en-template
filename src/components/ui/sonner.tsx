@@ -7,7 +7,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme="light"
       className="toaster group"
-      dir="rtl"
+      dir="ltr"
       position="bottom-right"
       toastOptions={{
         classNames: {

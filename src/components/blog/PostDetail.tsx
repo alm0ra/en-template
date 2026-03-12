@@ -17,7 +17,7 @@ interface PostDetailProps {
 
 function formatDate(date?: string): string {
   if (!date) return '';
-  return new Date(date).toLocaleDateString('fa-IR', {
+  return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -45,7 +45,7 @@ export function PostDetail({ slug, post: externalPost, className }: PostDetailPr
   if (error || !post) {
     return (
       <div className={cn('text-center py-12 text-muted-foreground', className)}>
-        {error || 'مطلب یافت نشد'}
+        {error || 'Post not found'}
       </div>
     );
   }
@@ -85,13 +85,13 @@ export function PostDetail({ slug, post: externalPost, className }: PostDetailPr
           {post.reading_time && (
             <span className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
-              {post.reading_time} دقیقه مطالعه
+              {post.reading_time} min read
             </span>
           )}
           {post.views > 0 && (
             <span className="flex items-center gap-1">
               <Eye className="h-4 w-4" />
-              {post.views.toLocaleString('fa-IR')} بازدید
+              {post.views.toLocaleString('en-US')} views
             </span>
           )}
         </div>

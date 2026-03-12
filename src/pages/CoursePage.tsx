@@ -2,7 +2,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ChevronRight } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { AuthGuard } from '@/components/auth/AuthGuard';
 import { CoursePlayer } from '@/components/shop/courses/CoursePlayer';
 import { useCourseContent } from '@/hooks/use-courses';
@@ -14,7 +14,7 @@ function CourseContent() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background p-4 lg:p-8" dir="rtl">
+      <div className="min-h-screen bg-background p-4 lg:p-8" dir="ltr">
         <div className="max-w-6xl mx-auto space-y-6">
           <Skeleton className="h-8 w-48" />
           <div className="flex gap-6">
@@ -28,11 +28,11 @@ function CourseContent() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen bg-background flex items-center justify-center" dir="ltr">
         <div className="text-center space-y-3">
           <p className="text-destructive">{error}</p>
           <Button variant="outline" size="sm" onClick={() => navigate('/dashboard')}>
-            بازگشت به پنل
+            Back to Dashboard
           </Button>
         </div>
       </div>
@@ -40,16 +40,16 @@ function CourseContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <title>دوره آموزشی</title>
+    <div className="min-h-screen bg-background" dir="ltr">
+      <title>Course</title>
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b">
         <div className="container mx-auto px-4">
           <div className="flex items-center h-12">
             <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => navigate('/dashboard')}>
-              <ChevronRight className="h-4 w-4" />
-              بازگشت به پنل
+              <ChevronLeft className="h-4 w-4" />
+              Back to Dashboard
             </Button>
           </div>
         </div>

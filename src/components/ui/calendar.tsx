@@ -4,7 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { DayPicker } from "react-day-picker/jalali";
+import { DayPicker } from "react-day-picker";
 import {
   getDefaultClassNames,
   type DayButtonProps,
@@ -106,9 +106,9 @@ function Calendar({
         Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
           const Icon =
             orientation === "left"
-              ? ChevronRight
+              ? ChevronLeft
               : orientation === "right"
-                ? ChevronLeft
+                ? ChevronRight
                 : ChevronDown;
           return <Icon className={cn("h-4 w-4", chevronClassName)} {...chevronProps} />;
         },

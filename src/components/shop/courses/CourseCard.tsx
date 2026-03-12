@@ -12,7 +12,7 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ enrollment, className }: CourseCardProps) {
-  const courseName = enrollment.course?.title || 'دوره';
+  const courseName = enrollment.course?.title || 'Course';
   const courseImage = enrollment.course?.thumbnail_url;
   const totalLessons = enrollment.course?.total_lessons || 0;
 
@@ -37,12 +37,12 @@ export function CourseCard({ enrollment, className }: CourseCardProps) {
               <div className="flex items-center gap-2">
                 <Progress value={enrollment.progress_percent} className="flex-1 h-2" />
                 <span className="text-xs text-muted-foreground shrink-0">
-                  {Math.round(enrollment.progress_percent).toLocaleString('fa-IR')}%
+                  {Math.round(enrollment.progress_percent)}%
                 </span>
               </div>
               {totalLessons > 0 && (
                 <p className="text-xs text-muted-foreground">
-                  {enrollment.completed_lessons.toLocaleString('fa-IR')} از {totalLessons.toLocaleString('fa-IR')} درس
+                  {enrollment.completed_lessons} of {totalLessons} lessons
                 </p>
               )}
             </div>

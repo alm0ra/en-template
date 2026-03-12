@@ -16,14 +16,14 @@ export function AuthGuard({ children, fallback }: AuthGuardProps) {
     return (
       <>
         {fallback || (
-          <div className="min-h-[60vh] flex items-center justify-center" dir="rtl">
+          <div className="min-h-[60vh] flex items-center justify-center">
             <div className="text-center space-y-4">
-              <p className="text-muted-foreground">برای دسترسی به این صفحه باید وارد شوید</p>
+              <p className="text-muted-foreground">You need to sign in to access this page</p>
               <button
                 onClick={() => setLoginOpen(true)}
                 className="text-sm font-medium underline underline-offset-4 hover:text-foreground"
               >
-                ورود به حساب
+                Sign In
               </button>
             </div>
           </div>

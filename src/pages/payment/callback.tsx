@@ -19,14 +19,10 @@ function detectGatewayFromParams(params: URLSearchParams): PaymentGateway {
     return explicit;
   }
 
-  if (params.has('Authority')) return 'zarinpal';
-  if (params.has('trackId')) return 'zibal';
-  if (params.has('id') && params.has('order_id')) return 'idpay';
-  if (params.has('trans_id')) return 'nextpay';
-  if (params.has('ref_num')) return 'paystar';
   if (params.has('session_id')) return 'stripe';
+  if (params.has('trackId') || params.has('track_id')) return 'oxapay';
 
-  return 'zibal';
+  return 'stripe';
 }
 
 type VerifyStatus = 'verifying' | 'success' | 'failed';
@@ -43,7 +39,7 @@ export default function PaymentCallbackPage() {
   const [refNumber, setRefNumber] = useState<string | null>(null);
   const [cardNumber, setCardNumber] = useState<string | null>(null);
   const [orderNumber, setOrderNumber] = useState<string | null>(initialOrderNumber);
-  const [error, setError] = useState<string | null>(() => (trackId ? null : 'کد پیگیری یافت نشد'));
+  const [error, setError] = useState<string | null>(() => (trackId ? null : 'Tracking ID not found'));
 
   useEffect(() => {
     if (!trackId) return;
@@ -55,7 +51,7 @@ export default function PaymentCallbackPage() {
 
         if (!gatewayResult.success) {
           setStatus('failed');
-          setError(gatewayResult.error || 'پرداخت تأیید نشد');
+          setError(gatewayResult.error || 'Payment verification failed');
           return;
         }
 
@@ -85,7 +81,7 @@ export default function PaymentCallbackPage() {
         }
       } catch (err) {
         setStatus('failed');
-        setError(err instanceof Error ? err.message : 'خطا در تأیید پرداخت');
+        setError(err instanceof Error ? err.message : 'Payment verification error');
       }
     };
 
@@ -114,7 +110,7 @@ export default function PaymentCallbackPage() {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-background to-muted/30"
-      dir="rtl"
+      dir="ltr"
     >
       {/* Background Pattern */}
       <div className="fixed inset-0 -z-10 overflow-hidden">
@@ -127,8 +123,8 @@ export default function PaymentCallbackPage() {
           {status === 'verifying' && (
             <div className="text-center space-y-4">
               <Loader2 className="w-16 h-16 mx-auto text-primary animate-spin" />
-              <h2 className="text-xl font-bold">در حال بررسی پرداخت</h2>
-              <p className="text-muted-foreground">لطفاً صبر کنید...</p>
+              <h2 className="text-xl font-bold">Verifying Payment</h2>
+              <p className="text-muted-foreground">Please wait...</p>
             </div>
           )}
 
@@ -137,31 +133,31 @@ export default function PaymentCallbackPage() {
               <div className="w-20 h-20 mx-auto bg-green-100 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-12 h-12 text-green-600" />
               </div>
-              <h2 className="text-xl font-bold text-green-600">پرداخت موفق</h2>
-              <p className="text-muted-foreground">سفارش شما با موفقیت ثبت شد</p>
+              <h2 className="text-xl font-bold text-green-600">Payment Successful</h2>
+              <p className="text-muted-foreground">Your order has been placed successfully</p>
 
               {orderNumber && (
                 <div className="bg-muted/50 rounded-lg p-3 space-y-1">
-                  <p className="text-sm text-muted-foreground">شماره سفارش</p>
-                  <p className="text-lg font-bold font-mono" dir="ltr">{orderNumber}</p>
+                  <p className="text-sm text-muted-foreground">Order Number</p>
+                  <p className="text-lg font-bold font-mono">{orderNumber}</p>
                 </div>
               )}
 
               {refNumber && (
                 <div className="bg-muted/50 rounded-lg p-3 space-y-1">
-                  <p className="text-sm text-muted-foreground">کد پیگیری</p>
-                  <p className="font-mono text-sm" dir="ltr">{refNumber}</p>
+                  <p className="text-sm text-muted-foreground">Reference Number</p>
+                  <p className="font-mono text-sm">{refNumber}</p>
                 </div>
               )}
 
               {cardNumber && (
                 <p className="text-sm text-muted-foreground">
-                  پرداخت از کارت: <span dir="ltr" className="font-mono">{cardNumber}</span>
+                  Paid with card: <span className="font-mono">{cardNumber}</span>
                 </p>
               )}
 
               <Button onClick={handleGoToOrder} className="w-full mt-4">
-                مشاهده سفارش
+                View Order
               </Button>
             </div>
           )}
@@ -171,16 +167,16 @@ export default function PaymentCallbackPage() {
               <div className="w-20 h-20 mx-auto bg-red-100 rounded-full flex items-center justify-center">
                 <XCircle className="w-12 h-12 text-red-600" />
               </div>
-              <h2 className="text-xl font-bold text-red-600">پرداخت ناموفق</h2>
-              <p className="text-muted-foreground">{error || 'پرداخت انجام نشد'}</p>
+              <h2 className="text-xl font-bold text-red-600">Payment Failed</h2>
+              <p className="text-muted-foreground">{error || 'Payment was not completed'}</p>
 
               <div className="space-y-2">
                 <Button onClick={handleRetry} variant="outline" className="w-full gap-2">
                   <RefreshCw className="w-4 h-4" />
-                  بررسی مجدد
+                  Retry Verification
                 </Button>
                 <Button onClick={handleGoToCheckout} variant="ghost" className="w-full">
-                  بازگشت به صفحه پرداخت
+                  Back to Checkout
                 </Button>
               </div>
             </div>

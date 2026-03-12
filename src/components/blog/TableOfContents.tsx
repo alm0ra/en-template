@@ -31,7 +31,7 @@ export function TableOfContents({ headings, activeId, className }: TableOfConten
       >
         <span className="flex items-center gap-2">
           <List className="h-4 w-4" />
-          فهرست مطالب
+          Table of Contents
         </span>
         {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
       </button>
